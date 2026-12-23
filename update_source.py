@@ -203,23 +203,22 @@ async def main():
 
     state = load_json(STATE_FILE, {})
     source = load_json(OUT_JSON, {
-        "name": "My Feather Source",
+        "name": "LNG810's source",
         "identifier": "com.lng810.feather-source",
         "subtitle": "All-in-one auto-updated source",
         "description": "InfiniTok (Telegram) + Twitter (NeoFreeBird), Rocket for Instagram, EeveeSpotifyReincarnated, Stremio, YTKACE, and YTMACE.",
-        "iconURL": TIKTOK_ICON,
         "sourceURL": SOURCE_URL,
         "apps": [],
         "userInfo": {},
     })
 
     # Update header metadata cleanly
-    source["name"] = "My Feather Source"
+    source["name"] = "LNG810's source"
     source["identifier"] = "com.lng810.feather-source"
     source["subtitle"] = "All-in-one auto-updated source"
     source["description"] = "InfiniTok (Telegram) + Twitter (NeoFreeBird), Rocket for Instagram, EeveeSpotifyReincarnated, Stremio, YTKACE, and YTMACE."
-    source["iconURL"] = TIKTOK_ICON
     source["sourceURL"] = SOURCE_URL
+    source.pop("iconURL", None)
     source.setdefault("userInfo", {})
 
     existing_apps = source.get("apps", [])
