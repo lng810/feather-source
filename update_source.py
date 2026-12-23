@@ -359,10 +359,11 @@ async def main():
         new_ver = app.get("version")
         old_ver = old_versions.get(name)
         if new_ver and new_ver != old_ver:
+            short_name = re.sub(r"\s*\([^)]*\)", "", name).strip()
             if old_ver:
-                updates.append(f"{name}: {old_ver} -> {new_ver}")
+                updates.append(f"{short_name}: {old_ver} → {new_ver}")
             else:
-                updates.append(f"{name}: {new_ver} (added)")
+                updates.append(f"{short_name}: {new_ver} (added)")
 
     if changed or ext_changed or new_apps != existing_apps:
         source["apps"] = new_apps
