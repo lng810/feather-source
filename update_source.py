@@ -4,6 +4,7 @@ import os
 import plistlib
 import re
 import subprocess
+import urllib.request
 import zipfile
 from datetime import datetime, timezone
 from pathlib import Path
@@ -20,15 +21,53 @@ CHANNEL = os.environ.get("TG_CHANNEL", "compiledipas")
 REPO = os.environ["GITHUB_REPOSITORY"]
 OUT_JSON = Path("apps.json")
 STATE_FILE = Path("state.json")
+SOURCE_URL = f"https://raw.githubusercontent.com/{REPO}/refs/heads/main/apps.json"
+TIKTOK_ICON = "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/6f/68/66/6f686648-0461-6a4b-03dc-aefd10ff85e1/TikTok_AppIcon26-0-0-1x_U007epad-0-1-0-85-220.png/512x512bb.jpg"
 
+# Telegram-synced targets (hosted in GitHub Releases)
 TARGETS = [
     {
         "key": "infinitok",
         "name": "InfiniTok",
         "match": r"infinitok.*\.ipa$",
         "developer": "SideloadLabs",
-        "iconURL": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/6f/68/66/6f686648-0461-6a4b-03dc-aefd10ff85e1/TikTok_AppIcon26-0-0-1x_U007epad-0-1-0-85-220.png/512x512bb.jpg",
+        "iconURL": TIKTOK_ICON,
+        "tintColor": "FE2C55",
         "description": "Modified TikTok client from SideloadLabs.",
+    },
+]
+
+# External AltSource apps to merge into apps.json (NOT re-hosted; keeps official downloadURLs)
+EXTERNAL_APPS = [
+    {
+        "url": "https://raw.githubusercontent.com/NeoFreeBird/app/refs/heads/v7/resources/AltSource.json",
+        "bundleIdentifier": "com.atebits.Tweetie2",
+        "name": "Twitter",
+    },
+    {
+        "url": "https://altstore.getrocketapp.io",
+        "bundleIdentifier": "com.burbn.instagram",
+        "name": "Rocket for Instagram",
+    },
+    {
+        "url": "https://raw.githubusercontent.com/SideloadLabs/SideloasLabs-AltSource/refs/heads/main/apps.json",
+        "bundleIdentifier": "com.spotify.client",
+        "name": "EeveeSpotifyReincarnated",
+    },
+    {
+        "url": "https://gorlev.github.io/stremio-altstore/stremio-ios.json",
+        "bundleIdentifier": "com.stremio.pal",
+        "name": "Stremio",
+    },
+    {
+        "url": "https://raw.githubusercontent.com/mrdrvt99/Altstore-Repository/main/apps.json",
+        "bundleIdentifier": "com.google.ios.youtube",
+        "name": "YTKACE",
+    },
+    {
+        "url": "https://raw.githubusercontent.com/mrdrvt99/Altstore-Repository/main/apps.json",
+        "bundleIdentifier": "com.google.ios.youtubemusic",
+        "name": "YTMACE",
     },
 ]
 
@@ -70,6 +109,93 @@ def load_json(path: Path, default):
     return json.loads(path.read_text(encoding="utf-8")) if path.exists() else default
 
 
+def fetch_json(url: str) -> dict:
+    req = urllib.request.Request(url, headers={"User-Agent": "FeatherSourceMerger/1.0"})
+    with urllib.request.urlopen(req, timeout=20) as resp:
+        return json.loads(resp.read().decode("utf-8"))
+
+
+def normalize_app(app: dict) -> dict:
+    """Ensure both AltStore v1 top-level fields and v2 versions[] exist for Feather."""
+    app = dict(app)
+    versions = app.get("versions") or []
+    latest = versions[0] if versions else None
+
+    if latest:
+        if not app.get("version") and latest.get("version"):
+            app["version"] = latest["version"]
+        if not app.get("versionDate") and latest.get("date"):
+            app["versionDate"] = str(latest["date"])[:10]
+        if not app.get("versionDescription") and latest.get("localizedDescription"):
+            app["versionDescription"] = latest["localizedDescription"]
+        if not app.get("downloadURL") and latest.get("downloadURL"):
+            app["downloadURL"] = latest["downloadURL"]
+        if not app.get("size") and latest.get("size"):
+            app["size"] = latest["size"]
+    elif app.get("downloadURL"):
+        app["versions"] = [
+            {
+                "version": app.get("version", "1.0"),
+                "date": app.get("versionDate", datetime.now(timezone.utc).strftime("%Y-%m-%d")),
+                "localizedDescription": app.get("versionDescription", app.get("localizedDescription", "")),
+                "downloadURL": app["downloadURL"],
+                "size": app.get("size", 0),
+            }
+        ]
+
+    if not app.get("subtitle"):
+        app["subtitle"] = app.get("localizedDescription", app.get("name", ""))
+    if not app.get("localizedDescription"):
+        app["localizedDescription"] = app.get("subtitle", "")
+    if app.get("tintColor"):
+        app["tintColor"] = str(app["tintColor"]).lstrip("#")
+    else:
+        app["tintColor"] = "007AFF"
+    return app
+
+
+def merge_external_apps(existing_apps: list[dict]) -> tuple[list[dict], bool]:
+    existing_by_key = {
+        (a.get("bundleIdentifier"), a.get("name")): a for a in existing_apps
+    }
+    cache = {}
+    merged = []
+    changed = False
+
+    for spec in EXTERNAL_APPS:
+        url = spec["url"]
+        bid = spec["bundleIdentifier"]
+        target_name = spec["name"]
+        try:
+            if url not in cache:
+                print(f"Fetching {url} ...", flush=True)
+                cache[url] = fetch_json(url)
+            upstream_apps = cache[url].get("apps", [])
+            match = next(
+                (
+                    a for a in upstream_apps
+                    if a.get("bundleIdentifier") == bid
+                    and a.get("name") == target_name
+                ),
+                None,
+            )
+            if not match:
+                raise RuntimeError(f"App '{target_name}' ({bid}) not found in {url}")
+            norm = normalize_app(match)
+            merged.append(norm)
+            if existing_by_key.get((bid, target_name)) != norm:
+                changed = True
+            print(f"  + {target_name} v{norm.get('version', '?')}", flush=True)
+        except Exception as exc:
+            print(f"  ! Failed to sync {target_name} from {url}: {exc}", flush=True)
+            prev = existing_by_key.get((bid, target_name))
+            if prev:
+                merged.append(prev)
+                print(f"    (kept previous cached entry for {target_name})", flush=True)
+
+    return merged, changed
+
+
 async def main():
     api_id = int(os.environ["TG_API_ID"])
     api_hash = os.environ["TG_API_HASH"]
@@ -77,52 +203,67 @@ async def main():
 
     state = load_json(STATE_FILE, {})
     source = load_json(OUT_JSON, {
-        "name": "My InfiniTok Source",
+        "name": "My Feather Source",
         "identifier": "com.lng810.feather-source",
-        "subtitle": "Auto-updated for Feather",
-        "description": "Automatically synced from Telegram.",
-        "iconURL": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/6f/68/66/6f686648-0461-6a4b-03dc-aefd10ff85e1/TikTok_AppIcon26-0-0-1x_U007epad-0-1-0-85-220.png/512x512bb.jpg",
-        "sourceURL": "https://raw.githubusercontent.com/lng810/feather-source/refs/heads/main/apps.json",
+        "subtitle": "All-in-one auto-updated source",
+        "description": "InfiniTok (Telegram) + Twitter (NeoFreeBird), Rocket for Instagram, EeveeSpotifyReincarnated, Stremio, YTKACE, and YTMACE.",
+        "iconURL": TIKTOK_ICON,
+        "sourceURL": SOURCE_URL,
         "apps": [],
         "userInfo": {},
     })
 
-    apps_by_id = {app["bundleIdentifier"]: app for app in source.get("apps", [])}
+    # Update header metadata cleanly
+    source["name"] = "My Feather Source"
+    source["identifier"] = "com.lng810.feather-source"
+    source["subtitle"] = "All-in-one auto-updated source"
+    source["description"] = "InfiniTok (Telegram) + Twitter (NeoFreeBird), Rocket for Instagram, EeveeSpotifyReincarnated, Stremio, YTKACE, and YTMACE."
+    source["iconURL"] = TIKTOK_ICON
+    source["sourceURL"] = SOURCE_URL
+    source.setdefault("userInfo", {})
+
+    existing_apps = source.get("apps", [])
+    tg_names = {t["name"] for t in TARGETS}
+    tg_apps_by_name = {a["name"]: a for a in existing_apps if a.get("name") in tg_names}
     changed = False
 
+    # 1. Sync Telegram targets
     async with TelegramClient(StringSession(session), api_id, api_hash) as client:
         entity = await client.get_entity(CHANNEL)
         messages = await client.get_messages(entity, limit=60)
 
         for target in TARGETS:
             pattern = re.compile(target["match"], re.IGNORECASE)
-            found = None
-            for msg in messages:
-                if not msg.document or not msg.file or not msg.file.name:
-                    continue
-                if pattern.search(msg.file.name):
-                    found = msg
-                    break
-
+            found = next(
+                (
+                    msg for msg in messages
+                    if msg.document and msg.file and msg.file.name and pattern.search(msg.file.name)
+                ),
+                None,
+            )
             if not found:
+                print(f"No message matched {target['name']}", flush=True)
                 continue
 
             if state.get(target["key"]) == found.id:
+                print(f"{target['name']} is up to date (msg {found.id})", flush=True)
                 continue
 
             safe_name = re.sub(r"[^A-Za-z0-9._-]", "_", found.file.name)
             ipa_path = Path(safe_name)
             print(f"Downloading {found.file.name} (msg {found.id}, {found.file.size // (1024*1024)} MB)...", flush=True)
             last_pct = -10
+
             def progress(current, total):
                 nonlocal last_pct
                 if not total:
-                    return
+                    return ""
                 pct = int(current * 100 / total)
                 if pct >= last_pct + 10 or pct == 100:
                     last_pct = pct
                     print(f"  {pct}% ({current // (1024*1024)}/{total // (1024*1024)} MB)", flush=True)
                 return ""
+
             if fast_download is not None:
                 print("  Using parallel downloader (FastTelethonhelper)...", flush=True)
                 downloaded = await fast_download(
@@ -140,7 +281,7 @@ async def main():
             download_url = upload_release(tag, ipa_path)
 
             today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
-            app_entry = {
+            tg_apps_by_name[target["name"]] = {
                 "name": target["name"],
                 "bundleIdentifier": meta["bundleIdentifier"],
                 "developerName": target["developer"],
@@ -149,7 +290,7 @@ async def main():
                 "localizedDescription": target["description"],
                 "size": meta["size"],
                 "subtitle": target["description"],
-                "tintColor": "FE2C55",
+                "tintColor": target["tintColor"],
                 "version": meta["version"],
                 "versionDate": today,
                 "versionDescription": f"Synced from Telegram ({found.file.name}).",
@@ -163,19 +304,22 @@ async def main():
                     }
                 ],
             }
-            apps_by_id[meta["bundleIdentifier"]] = app_entry
 
             state[target["key"]] = found.id
             changed = True
             ipa_path.unlink(missing_ok=True)
 
-    if changed:
-        source["apps"] = list(apps_by_id.values())
+    # 2. Merge external AltSource apps
+    external_merged, ext_changed = merge_external_apps(existing_apps)
+    new_apps = [tg_apps_by_name[t["name"]] for t in TARGETS if t["name"] in tg_apps_by_name] + external_merged
+
+    if changed or ext_changed or new_apps != existing_apps:
+        source["apps"] = new_apps
         OUT_JSON.write_text(json.dumps(source, indent=2), encoding="utf-8")
         STATE_FILE.write_text(json.dumps(state, indent=2), encoding="utf-8")
-        print("Updated apps.json and state.json")
+        print(f"Updated apps.json with {len(new_apps)} apps.", flush=True)
     else:
-        print("No new IPA found.")
+        print("Everything is already up to date.", flush=True)
 
 
 if __name__ == "__main__":
