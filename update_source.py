@@ -64,7 +64,7 @@ EXTERNAL_APPS = [
         "bundleIdentifier": "com.stremio.pal",
         "name": "Stremio",
         "displayName": "Stremio",
-        "iconURL": "https://gorlev.github.io/stremio-altstore/stremio-icon-512.png",
+        "iconURL": "https://raw.githubusercontent.com/lng810/feather-source/refs/heads/main/stremio-icon.png",
     },
     {
         "url": "https://raw.githubusercontent.com/mrdrvt99/Altstore-Repository/main/apps.json",
