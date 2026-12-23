@@ -3,7 +3,7 @@
   "identifier": "com.lng810.feather-source",
   "subtitle": "All-in-one auto-updated source",
   "description": "InfiniTok (Telegram) + Twitter (NeoFreeBird), Rocket for Instagram, EeveeSpotifyReincarnated, Stremio, YTKACE, and YTMACE.",
-  "iconURL": "https://raw.githubusercontent.com/lng810/feather-source/refs/heads/main/source-icon.png",
+  "iconURL": "https://raw.githubusercontent.com/lng810/feather-source/refs/heads/main/source-icon.png?v=2",
   "sourceURL": "https://raw.githubusercontent.com/lng810/feather-source/refs/heads/main/apps.json",
   "apps": [
     {
