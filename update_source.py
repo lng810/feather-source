@@ -28,7 +28,7 @@ TIKTOK_ICON = "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/6f/68/66/6f
 TARGETS = [
     {
         "key": "infinitok",
-        "name": "InfiniTok",
+        "name": "TikTok (InfiniTok)",
         "match": r"infinitok.*\.ipa$",
         "developer": "SideloadLabs",
         "iconURL": TIKTOK_ICON,
@@ -43,31 +43,40 @@ EXTERNAL_APPS = [
         "url": "https://raw.githubusercontent.com/NeoFreeBird/app/refs/heads/v7/resources/AltSource.json",
         "bundleIdentifier": "com.atebits.Tweetie2",
         "name": "Twitter",
+        "displayName": "Twitter",
     },
     {
         "url": "https://altstore.getrocketapp.io",
         "bundleIdentifier": "com.burbn.instagram",
         "name": "Rocket for Instagram",
+        "displayName": "Instagram (Rocket)",
+        "iconURL": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/5d/98/51/5d98512a-c223-3a97-feee-5a77f92cf44a/Prod-0-0-1x_U007epad-0-0-0-1-0-0-sRGB-85-220.png/512x512bb.jpg",
     },
     {
         "url": "https://raw.githubusercontent.com/SideloadLabs/SideloasLabs-AltSource/refs/heads/main/apps.json",
         "bundleIdentifier": "com.spotify.client",
         "name": "EeveeSpotifyReincarnated",
+        "displayName": "Spotify (EeveeReincarnated)",
+        "iconURL": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/b6/7e/e9/b67ee97c-2d08-5e8d-b010-730e05436421/AppIcon-0-0-1x_U007epad-0-1-0-0-85-220.png/512x512bb.jpg",
     },
     {
         "url": "https://gorlev.github.io/stremio-altstore/stremio-ios.json",
         "bundleIdentifier": "com.stremio.pal",
         "name": "Stremio",
+        "displayName": "Stremio",
+        "iconURL": "https://gorlev.github.io/stremio-altstore/stremio-icon-512.png",
     },
     {
         "url": "https://raw.githubusercontent.com/mrdrvt99/Altstore-Repository/main/apps.json",
         "bundleIdentifier": "com.google.ios.youtube",
         "name": "YTKACE",
+        "displayName": "YouTube (YTKACE)",
     },
     {
         "url": "https://raw.githubusercontent.com/mrdrvt99/Altstore-Repository/main/apps.json",
         "bundleIdentifier": "com.google.ios.youtubemusic",
         "name": "YTMACE",
+        "displayName": "YouTube Music (YTMACE)",
     },
 ]
 
@@ -166,6 +175,7 @@ def merge_external_apps(existing_apps: list[dict]) -> tuple[list[dict], bool]:
         url = spec["url"]
         bid = spec["bundleIdentifier"]
         target_name = spec["name"]
+        display_name = spec.get("displayName", target_name)
         try:
             if url not in cache:
                 print(f"Fetching {url} ...", flush=True)
@@ -182,16 +192,20 @@ def merge_external_apps(existing_apps: list[dict]) -> tuple[list[dict], bool]:
             if not match:
                 raise RuntimeError(f"App '{target_name}' ({bid}) not found in {url}")
             norm = normalize_app(match)
+            if spec.get("displayName"):
+                norm["name"] = spec["displayName"]
+            if spec.get("iconURL"):
+                norm["iconURL"] = spec["iconURL"]
             merged.append(norm)
-            if existing_by_key.get((bid, target_name)) != norm:
+            if existing_by_key.get((bid, display_name)) != norm:
                 changed = True
-            print(f"  + {target_name} v{norm.get('version', '?')}", flush=True)
+            print(f"  + {display_name} v{norm.get('version', '?')}", flush=True)
         except Exception as exc:
-            print(f"  ! Failed to sync {target_name} from {url}: {exc}", flush=True)
-            prev = existing_by_key.get((bid, target_name))
+            print(f"  ! Failed to sync {display_name} from {url}: {exc}", flush=True)
+            prev = existing_by_key.get((bid, display_name))
             if prev:
                 merged.append(prev)
-                print(f"    (kept previous cached entry for {target_name})", flush=True)
+                print(f"    (kept previous cached entry for {display_name})", flush=True)
 
     return merged, changed
 
@@ -222,8 +236,13 @@ async def main():
     source.setdefault("userInfo", {})
 
     existing_apps = source.get("apps", [])
-    tg_names = {t["name"] for t in TARGETS}
-    tg_apps_by_name = {a["name"]: a for a in existing_apps if a.get("name") in tg_names}
+    tg_apps_by_name = {}
+    for a in existing_apps:
+        if a.get("name") in ("InfiniTok", "TikTok (InfiniTok)"):
+            a = dict(a)
+            a["name"] = "TikTok (InfiniTok)"
+            a["iconURL"] = TIKTOK_ICON
+            tg_apps_by_name["TikTok (InfiniTok)"] = a
     changed = False
 
     # 1. Sync Telegram targets
