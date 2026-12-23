@@ -370,7 +370,7 @@ async def main():
         STATE_FILE.write_text(json.dumps(state, indent=2), encoding="utf-8")
         print(f"Updated apps.json with {len(new_apps)} apps.", flush=True)
         if updates:
-            title = f"{len(updates)} app update(s) in LNG810's Source"
+            title = "1 app update" if len(updates) == 1 else f"{len(updates)} app updates"
             send_ntfy(title, "\n".join(updates))
     else:
         print("Everything is already up to date.", flush=True)
