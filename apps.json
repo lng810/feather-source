@@ -1,12 +1,12 @@
 {
-    "name": "LNG810's source",
+  "name": "LNG810's source",
   "identifier": "com.lng810.feather-source",
   "subtitle": "All-in-one auto-updated source",
   "description": "InfiniTok (Telegram) + Twitter (NeoFreeBird), Rocket for Instagram, EeveeSpotifyReincarnated, Stremio, YTKACE, and YTMACE.",
-    "sourceURL": "https://raw.githubusercontent.com/lng810/feather-source/refs/heads/main/apps.json",
+  "sourceURL": "https://raw.githubusercontent.com/lng810/feather-source/refs/heads/main/apps.json",
   "apps": [
     {
-      "name": "InfiniTok",
+      "name": "TikTok (InfiniTok)",
       "bundleIdentifier": "com.zhiliaoapp.musically",
       "developerName": "SideloadLabs",
       "downloadURL": "https://github.com/lng810/feather-source/releases/download/infinitok-v48.1.0-1747/Infinitok-patched.ipa",
@@ -152,10 +152,10 @@
     {
       "developerName": "Rocket",
       "bundleIdentifier": "com.burbn.instagram",
-      "name": "Rocket for Instagram",
+      "name": "Instagram (Rocket)",
       "subtitle": "All-in-one tweak for Instagram",
       "localizedDescription": "Download and repost Instagram media, browse Stories and DMs privately, hide ads, customize the app, and record calls\u2014all inside Instagram.\n\n- Hide Rocket buttons from screenshots with Discreet mode\n- Prevent videos from playing automatically in the Home feed\n- Download Feed media, Reels, profile videos, Stories, Instants, and supported DM visual messages\n- Replay Instants without limits and upload Instants from your Photos library\n- Manage account-specific downloads with previews, filters, sharing, retries, and bulk deletion\n- Repost Feed posts and Reels, copy captions, comments, and media links, and open media full-screen\n- Browse Stories and DMs privately with control over seen, playback, typing, and screenshot behavior\n- Search story viewers list on your Stories\n- Hide sponsored posts, Reels, and Stories\n- Switch the home feed between List and Grid layouts\n- Watch Reels in Picture in Picture\n- Prevent doomscrolling by disabling infinite scrolling Reels\n- Make web addresses clickable\n- Create settings profiles and automatically apply them to mapped Instagram accounts\n- Customize Instagram with themes, custom fonts, and custom icons\n- Customize Feed layouts, Reels auto-scroll, like confirmations, dates, and the tab bar\n- See follow-back status, enlarge profile pictures, and locally customize your profile stats\n- Record Instagram voice calls as audio and video calls with participant video and call audio",
-      "iconURL": "https://cdn.getrocketapp.io/assets/icon.png",
+      "iconURL": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/5d/98/51/5d98512a-c223-3a97-feee-5a77f92cf44a/Prod-0-0-1x_U007epad-0-0-0-1-0-0-sRGB-85-220.png/512x512bb.jpg",
       "screenshotURLs": [
         "https://cdn.getrocketapp.io/metadata/screenshots/01-post-action-menu.webp",
         "https://cdn.getrocketapp.io/metadata/screenshots/02-reels-action-menu.webp",
@@ -238,11 +238,11 @@
       "size": 312824826
     },
     {
-      "name": "EeveeSpotifyReincarnated",
+      "name": "Spotify (EeveeReincarnated)",
       "bundleIdentifier": "com.spotify.client",
       "developerName": "SideloadLabs",
       "downloadURL": "https://files.catbox.moe/spu47h.ipa",
-      "iconURL": "https://files.catbox.moe/9fgova.JPG",
+      "iconURL": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/b6/7e/e9/b67ee97c-2d08-5e8d-b010-730e05436421/AppIcon-0-0-1x_U007epad-0-1-0-0-85-220.png/512x512bb.jpg",
       "localizedDescription": "Spotify Version: v9.2.2, EeveeSpotify Version: 7.5.1 Unpatched Version, pls use this if on Altstore/Sidestore, free cert",
       "size": 160000000,
       "subtitle": "This tweak makes Spotify think you have a Premium subscription, granting free listening, just like Spotilife, and provides some additional features like custom lyrics.",
@@ -443,7 +443,7 @@
       ]
     },
     {
-      "name": "YTKACE",
+      "name": "YouTube (YTKACE)",
       "bundleIdentifier": "com.google.ios.youtube",
       "developerName": "itzzace0",
       "version": "21.51.1",
@@ -491,7 +491,7 @@
       "subtitle": "[YTKACE] YouTube 21.51.1 | YTKACE_21.51.1_1.3.1\n\n### Latest Release, ENJOY!!\r\n#### A YouTube enhancer for iOS with downloads, iSponsorBlock, DeArrow, player controls, and interface customization.\r\n> [!NOTE]\r\n> - \ud83d\udcdd[v1.3.1 release notes](https://github.com/itzzace/ytkace/releases/tag/v1.3.1)\r\n> - \ud83d\udcfa Functional YT Cast \r\n> - \ud83d\udd3dSet Download Button to Both in settings to enable Downloads. \r\n> - \ud83d\udd28 Full reinstall is recommended if there's glitches/black screens. \r\n>\r\n> - - -\r\n>\r\n> #### Extra Tweaks:\r\n> - `YouPip` `YTUHD` `YTABConfig` `YouQuality` `YouChooseQuality`  `YouGetCaption` `YTweaks` `YTLowContrastMode` \r\n> -  `DontEatMyContent` `Return-YouTube-Dislikes` `Open in YouTube (Safari Extension)` `VolumeBoostYT`\r\n\r\n> [!WARNING]\r\n> -  21.34.3+ builds require iOS 17+ now."
     },
     {
-      "name": "YTMACE",
+      "name": "YouTube Music (YTMACE)",
       "bundleIdentifier": "com.google.ios.youtubemusic",
       "developerName": "itzzace0",
       "version": "9.51.1",
