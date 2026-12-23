@@ -27,7 +27,7 @@ TARGETS = [
         "name": "InfiniTok",
         "match": r"infinitok.*\.ipa$",
         "developer": "SideloadLabs",
-        "iconURL": "",
+        "iconURL": "https://avatars.githubusercontent.com/u/312393257?s=96&v=4",
         "description": "Modified TikTok client from SideloadLabs.",
     },
 ]
@@ -81,9 +81,10 @@ async def main():
         "identifier": "com.lng810.feather-source",
         "subtitle": "Auto-updated for Feather",
         "description": "Automatically synced from Telegram.",
-        "tintColor": "#FE2C55",
+        "iconURL": "https://avatars.githubusercontent.com/u/312393257?s=96&v=4",
+        "sourceURL": "https://raw.githubusercontent.com/lng810/feather-source/refs/heads/main/apps.json",
         "apps": [],
-        "news": [],
+        "userInfo": {},
     })
 
     apps_by_id = {app["bundleIdentifier"]: app for app in source.get("apps", [])}
@@ -143,13 +144,15 @@ async def main():
                 "name": target["name"],
                 "bundleIdentifier": meta["bundleIdentifier"],
                 "developerName": target["developer"],
+                "downloadURL": download_url,
+                "iconURL": target["iconURL"],
+                "localizedDescription": target["description"],
+                "size": meta["size"],
+                "subtitle": target["description"],
+                "tintColor": "FE2C55",
                 "version": meta["version"],
                 "versionDate": today,
                 "versionDescription": f"Synced from Telegram ({found.file.name}).",
-                "downloadURL": download_url,
-                "localizedDescription": target["description"],
-                "size": meta["size"],
-                "minOSVersion": meta["minOSVersion"],
                 "versions": [
                     {
                         "version": meta["version"],
@@ -157,12 +160,9 @@ async def main():
                         "localizedDescription": f"Synced from Telegram ({found.file.name}).",
                         "downloadURL": download_url,
                         "size": meta["size"],
-                        "minOSVersion": meta["minOSVersion"],
                     }
                 ],
             }
-            if target["iconURL"]:
-                app_entry["iconURL"] = target["iconURL"]
             apps_by_id[meta["bundleIdentifier"]] = app_entry
 
             state[target["key"]] = found.id
