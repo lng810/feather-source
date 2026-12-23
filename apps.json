@@ -266,7 +266,7 @@
       "developerName": "Stremio",
       "subtitle": "Freedom to stream.",
       "localizedDescription": "Stremio \u2014 a modern media center for movies, series, live TV and web channels. Expand your content library with the add-on system. Requires iPhone and iPad, iOS 13.0+. NOTE: Some features such as Apple Login and Handoff do not work in the sideloaded version.",
-      "iconURL": "https://gorlev.github.io/stremio-altstore/stremio-icon-512.png",
+      "iconURL": "https://raw.githubusercontent.com/lng810/feather-source/refs/heads/main/stremio-icon.png",
       "tintColor": "7055D9",
       "category": "entertainment",
       "screenshots": {
