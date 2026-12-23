@@ -19,7 +19,7 @@ jobs:
           python-version: "3.12"
 
       - name: Install Telethon
-        run: pip install telethon
+        run: pip install telethon cryptg
 
       - name: Sync Telegram IPAs
         env:
@@ -27,7 +27,7 @@ jobs:
           TG_API_ID: ${{ secrets.TG_API_ID }}
           TG_API_HASH: ${{ secrets.TG_API_HASH }}
           TG_SESSION: ${{ secrets.TG_SESSION }}
-        run: python update_source.py
+        run: python -u update_source.py
 
       - name: Commit updated apps.json
         run: |
