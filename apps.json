@@ -1,8 +1,8 @@
 {
-  "name": "My InfiniTok Source",
+  "name": "My Feather Source",
   "identifier": "com.lng810.feather-source",
-  "subtitle": "Auto-updated for Feather",
-  "description": "Automatically synced from Telegram.",
+  "subtitle": "All-in-one auto-updated source",
+  "description": "InfiniTok (Telegram) + Twitter (NeoFreeBird), Rocket for Instagram, EeveeSpotifyReincarnated, Stremio, YTKACE, and YTMACE.",
   "iconURL": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/6f/68/66/6f686648-0461-6a4b-03dc-aefd10ff85e1/TikTok_AppIcon26-0-0-1x_U007epad-0-1-0-85-220.png/512x512bb.jpg",
   "sourceURL": "https://raw.githubusercontent.com/lng810/feather-source/refs/heads/main/apps.json",
   "apps": [
@@ -28,6 +28,512 @@
           "size": 553159363
         }
       ]
+    },
+    {
+      "name": "Twitter",
+      "bundleIdentifier": "com.atebits.Tweetie2",
+      "developerName": "actuallyaridan, orionblur, nyaathea",
+      "subtitle": "NeoFreeBird version 7.5.0",
+      "localizedDescription": "NeoFreeBird, changed to look like the app before the rebrand.",
+      "iconURL": "https://raw.githubusercontent.com/NeoFreeBird/app/v7/resources/icon_rounded.png",
+      "tintColor": "1DA1F2",
+      "category": "lifestyle",
+      "screenshots": [
+        "https://raw.githubusercontent.com/NeoFreeBird/app/v7/resources/timeline/timeline1.png",
+        "https://raw.githubusercontent.com/NeoFreeBird/app/v7/resources/timeline/timeline2.png",
+        "https://raw.githubusercontent.com/NeoFreeBird/app/v7/resources/timeline/timeline3.png",
+        "https://raw.githubusercontent.com/NeoFreeBird/app/v7/resources/timeline/timeline4.png",
+        "https://raw.githubusercontent.com/NeoFreeBird/app/v7/resources/timeline/timeline5.png"
+      ],
+      "versions": [
+        {
+          "version": "12.53",
+          "buildVersion": "29",
+          "date": "2026-12-17T18:57:04Z",
+          "downloadURL": "https://github.com/NeoFreeBird/app/releases/download/v7.5.0/NeoFreeBird-sideloaded-Twitter_7.5.0_12.53.ipa",
+          "size": 307207635,
+          "minOSVersion": "15.4",
+          "localizedDescription": "New Features\n- Updated X to 12.53\n- Updated the \u201cCopy Profile Details\u201d menu to use the newer menu design\n- Added an option to download only audio from a video\n- Added an option to change the format of the date and time a user joined\n- Added an option to open the app to the \u201cFollowing\u201d tab by default\n\nFixes\n- Fixed basically all the login and tweeting issues. Do a fresh install if you have been experiencing issues\n- Fixed an Apple Account sign-in prompt showing up during some launches\n- Fixed share sheets showing up in the wrong places on iPads\n- Fixed the Tenor module not replacing GIPHY results\n- Fixed tracking params not being stripped from share sheet shares to other apps\n- Fixed the Twitter logo changing size when the startup zoom animation plays\n- Fixed Liquid Glass tab labels not hiding when the bar was minimized"
+        },
+        {
+          "version": "12.51",
+          "buildVersion": "29",
+          "date": "2026-12-10T22:05:48Z",
+          "downloadURL": "https://github.com/NeoFreeBird/app/releases/download/v7.4.2/NeoFreeBird-sideloaded-Twitter_7.4.2_12.51.ipa",
+          "size": 295337284,
+          "minOSVersion": "15.4",
+          "localizedDescription": "Fixes\n- Fixed tweets and replies being unable to be sent\n- Fixed extremely slow loading times"
+        },
+        {
+          "version": "12.46.1",
+          "buildVersion": "1",
+          "date": "2026-11-30T18:11:24Z",
+          "downloadURL": "https://github.com/NeoFreeBird/app/releases/download/v7.4.0/NeoFreeBird-sideloaded-Twitter_7.4.0_12.46.1.ipa",
+          "size": 322963218,
+          "minOSVersion": "15.0",
+          "localizedDescription": "New Features\n- Added option to disable double-tap to like\n- Removed the \u201cCalls\u201d button\n- Added an option to stop rendering all media (helps with limited data)\n- Updated \u201cBlock Link Tracking\u201d to skip t.co altogether\n- Added options to hide Tweets labeled as AI or Promoted\n- Added options to hide the \u201cVideos\u201d and \u201cArticles\u201d tabs in the History section\n- Added the option to enable a vertical tab bar for the iPhone\n- Enabled the experimental \u201cUndo refresh\u201d option for all users\n\nFixes\n- Fixed the message bar not showing up on iPad\n- Fixed X icons showing up in Twitter-branded apps and Twitter icons disappearing\n- Fixed some issues with forced LTR mode\n- Updated how blocking the typing indicator works\n- Fixed XChat attachments not loading\n- Fixed a few stale keys with the web reply option\n- Fixed some small bugs in timeline filtering\n- Fixed the tweak not bypassing all sensitive media warnings\n- Fixed the app hiding the old Twitter logo\n- Fixed the Dim theme not rendering some elements as white\n- Fixed longer tweets (only for X Premium users) not being able to be sent\n- Fixed the \u201cLive\u201d banner on users still appearing round when the \u201cSquare avatars\u201d option was enabled\n- Fixed the Glass tab bar shrinking when exiting the app forcefully\n- Fixed major network stalls (should speed up the app considerably now)\n- Fixed the dim theme so that it no longer needs a restart to take effect\n- Fixed the app being extremely slow when run in LiveContainer\n- Fixed the web login option not working for users with the new web client and past 12.46"
+        },
+        {
+          "version": "12.39",
+          "buildVersion": "20",
+          "date": "2026-11-06T22:02:42Z",
+          "downloadURL": "https://github.com/NeoFreeBird/app/releases/download/v7.3.1/NeoFreeBird-sideloaded-Twitter_7.3.1_12.39.ipa",
+          "size": 273601732,
+          "minOSVersion": "15.0",
+          "localizedDescription": "Version 7.3.1\n\nNew Features\n- Add a toggle for the Split View on iPad\n- Add support for the Split View on macOS (tested) and iPhone Duo (untested)\n- Added a toggle to hide the \u201cMade on X\u201d footer\n- Added a section in settings to thank all translators for NeoFreeBird!\n- Updated X to 12.39\n\nFixes\n- Fixed the sharing domain not working\n- Fixed issues with custom tints and the classic tab bar\n- Fixed tab labels not showing on the old design\n- Fixed the legacy tab selector not respecting the profile button\n- Fixed the blur when scrolling from not being dim when dim theme was enabled\n- Fixed stale cached text overwriting others, causing text errors in the app\n- Fixed the padlock screen sometimes showing a black screen until a restart\n- Fixed the autoplay accessibility setting not respecting GIFs\n- Fixed the \u201cNo focus lost\u201d option to never go back to the home tab\n- Fixed the app stopping audio when scrolling through muted videos on the timeline\n- Fixed the square avatar icon looking weird on Liquid Glass\n- Fixed verified users\u2019 notifications not showing when the filter option was on\n- Fixed localization logic to be more durable and allow full sentence replacement"
+        },
+        {
+          "version": "12.38.1",
+          "buildVersion": "2",
+          "date": "2026-10-28T18:17:50Z",
+          "downloadURL": "https://github.com/NeoFreeBird/app/releases/download/v7.3.0/NeoFreeBird-sideloaded-Twitter_7.3.0_12.38.1.ipa",
+          "size": 269779010,
+          "minOSVersion": "15.0",
+          "localizedDescription": "Version 7.3.0\n\nNew Features\n- Updated X to 12.38.1 (this now natively supports the iPhone Duo)\n- Added experimental support for the Liquid Glass redesign. Most features have been adapted for it, but a couple aren\u2019t possible to implement (see \u201cKnown Issues\u201d)\n- Hide the \u201cGame\u201d tab at the top of the timeline when a basketball game is ongoing\n- Added an option to hide the \u201cVideos for You\u201d feed\n- Added an option to reset settings\n- Added an option to use a custom color for the tint\n- Added a new split-view design for iPad which uses up the entire screen (instead of a stupid blown-up iPhone layout), allowing you to scroll the timeline in the left half and view an individual tweet or profile on the right half. This will not work on iPhone Duos since I do not have one to test this on, so right now it is hardcoded for iPads only.\n- Now hides the Money tab on profiles\n- Adds an option to hide the Quick Compose button (only on Liquid Glass)\n- Added a new method for blocking screenshot detection\n\nFixes\n- Made the app icon changer load differently to prevent the app hanging\n- Fixed quote tweets not being filtered in the timeline\n- Fixed downloading voice messages\n- Fixed crashes and general slowdowns with web logins\n- Fixed fast block not working\n- Fixed the message button on tweets being clickable when hidden\n- Fixed certain ads appearing on the timeline\n- Fixed the custom font not appearing in a couple places\n\nKnown Issues\n- The tweet source label option has been removed (again). X seems hellbent on burning all traces of Twitter (unlike us), so this feature will stay removed unless there\u2019s another endpoint that can be used. Please ping @orionblur on Twitter if you think you\u2019ve found such an endpoint, and we can take it to DMs.\n- The \u201cKeep the navigation bar visible\u201d toggle doesn\u2019t work on Liquid Glass, as quite a few app components rely on the tab bar being hidden at times, and in my testing trying to change this caused frequent crashes."
+        },
+        {
+          "version": "12.33",
+          "buildVersion": "31",
+          "date": "2026-10-16T19:24:04Z",
+          "downloadURL": "https://github.com/NeoFreeBird/app/releases/download/v7.2.0/NeoFreeBird-sideloaded-Twitter_7.2.0_12.33.ipa",
+          "size": 259047406,
+          "minOSVersion": "15.0",
+          "localizedDescription": "New Features\n- Added an option to choose the default reply sort\n- Updated X to 12.33\n- Added an option to hide retweets and quotes from the \u201cFor You\u201d page\n- Added option to convert t.co links and remove link tracking\n- Updated NFB settings to use the new settings design. You now hold the bird (or X) on the For You page to access NFB settings\n- Brought back the Tweet source labels!\n- Removed the \u201cMoney\u201d tab\n- Enabling the option to hide views now also hides it in the tweet footer.\n\nFixes\n- Fixed more webview issues\n- NeoFreeBird now more reliably filters out video ads\n- Fixed hiding both the \u201cFollow\u201d and \u201cMessage\u201d button on tweets\n- Tweaked the wording of the \u201cReply in web view\u201d option to highlight it\u2019s a fallback\n- Added localization support for the \u201cShow quote numbers option\u201d\n- Fixed the app crashing when adding more than 1 account"
+        },
+        {
+          "version": "12.31.1",
+          "buildVersion": "1",
+          "date": "2026-10-10T23:50:00Z",
+          "downloadURL": "https://github.com/NeoFreeBird/app/releases/download/v7.1.1/NeoFreeBird-sideloaded-Twitter_7.1.1_12.31.1.ipa",
+          "size": 257046586,
+          "minOSVersion": "15.0",
+          "localizedDescription": "Merged orionblur\u2019s fork back into the main repo"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [
+          "aps-environment",
+          "com.apple.developer.siri",
+          "com.apple.developer.applesignin",
+          "com.apple.developer.payment-pass-provisioning",
+          "com.apple.developer.usernotifications.communication",
+          "com.apple.developer.usernotifications.time-sensitive",
+          "com.apple.developer.pass-type-identifiers",
+          "com.apple.developer.devicecheck.appattest-environment",
+          "com.apple.developer.networking.carrier-constrained.app-optimized",
+          "keychain-access-groups",
+          "com.apple.security.application-groups",
+          "com.apple.developer.associated-appclip-app-identifiers",
+          "com.apple.developer.networking.carrier-constrained.appcategory",
+          "com.apple.developer.associated-domains"
+        ],
+        "privacy": {
+          "NSAlarmKitUsageDescription": "Grok Bot can set alarms and timers when you ask it to.",
+          "NSCalendarsFullAccessUsageDescription": "Grok Bot can read your calendar when you ask about your schedule, and add, change, or delete events when you ask it to.",
+          "NSCalendarsUsageDescription": "Add events to your calendar from X.",
+          "NSCameraUsageDescription": "Capture and post photos and videos from X.",
+          "NSContactsUsageDescription": "We will securely upload your contacts to our servers to help you connect with friends and suggest users to follow on X.",
+          "NSFaceIDUsageDescription": "Use FaceID to authenticate on X.",
+          "NSLocationUsageDescription": "Enjoy the X experience tailored to your location.",
+          "NSLocationWhenInUseUsageDescription": "Enjoy the X experience tailored to your location.",
+          "NSMicrophoneUsageDescription": "Capture and post videos with sound from X.",
+          "NSPhotoLibraryAddUsageDescription": ">This lets you download photos and videos to your Photos.",
+          "NSPhotoLibraryUsageDescription": "Allow access to share photos from your camera roll.",
+          "NSRemindersFullAccessUsageDescription": "Grok Bot can read your reminders when you ask about them, and add, change, or delete reminders when you ask it to.",
+          "NSSpeechRecognitionUsageDescription": "Going forward, whenever you choose to share captions on this device, Apple will provide the service. Doing so helps make sure people of all hearing abilities can access your content.",
+          "NSUserTrackingUsageDescription": "This helps X show you more relevant ads."
+        }
+      },
+      "version": "12.53",
+      "versionDate": "2026-12-17",
+      "versionDescription": "New Features\n- Updated X to 12.53\n- Updated the \u201cCopy Profile Details\u201d menu to use the newer menu design\n- Added an option to download only audio from a video\n- Added an option to change the format of the date and time a user joined\n- Added an option to open the app to the \u201cFollowing\u201d tab by default\n\nFixes\n- Fixed basically all the login and tweeting issues. Do a fresh install if you have been experiencing issues\n- Fixed an Apple Account sign-in prompt showing up during some launches\n- Fixed share sheets showing up in the wrong places on iPads\n- Fixed the Tenor module not replacing GIPHY results\n- Fixed tracking params not being stripped from share sheet shares to other apps\n- Fixed the Twitter logo changing size when the startup zoom animation plays\n- Fixed Liquid Glass tab labels not hiding when the bar was minimized",
+      "downloadURL": "https://github.com/NeoFreeBird/app/releases/download/v7.5.0/NeoFreeBird-sideloaded-Twitter_7.5.0_12.53.ipa",
+      "size": 307207635
+    },
+    {
+      "developerName": "Rocket",
+      "bundleIdentifier": "com.burbn.instagram",
+      "name": "Rocket for Instagram",
+      "subtitle": "All-in-one tweak for Instagram",
+      "localizedDescription": "Download and repost Instagram media, browse Stories and DMs privately, hide ads, customize the app, and record calls\u2014all inside Instagram.\n\n- Hide Rocket buttons from screenshots with Discreet mode\n- Prevent videos from playing automatically in the Home feed\n- Download Feed media, Reels, profile videos, Stories, Instants, and supported DM visual messages\n- Replay Instants without limits and upload Instants from your Photos library\n- Manage account-specific downloads with previews, filters, sharing, retries, and bulk deletion\n- Repost Feed posts and Reels, copy captions, comments, and media links, and open media full-screen\n- Browse Stories and DMs privately with control over seen, playback, typing, and screenshot behavior\n- Search story viewers list on your Stories\n- Hide sponsored posts, Reels, and Stories\n- Switch the home feed between List and Grid layouts\n- Watch Reels in Picture in Picture\n- Prevent doomscrolling by disabling infinite scrolling Reels\n- Make web addresses clickable\n- Create settings profiles and automatically apply them to mapped Instagram accounts\n- Customize Instagram with themes, custom fonts, and custom icons\n- Customize Feed layouts, Reels auto-scroll, like confirmations, dates, and the tab bar\n- See follow-back status, enlarge profile pictures, and locally customize your profile stats\n- Record Instagram voice calls as audio and video calls with participant video and call audio",
+      "iconURL": "https://cdn.getrocketapp.io/assets/icon.png",
+      "screenshotURLs": [
+        "https://cdn.getrocketapp.io/metadata/screenshots/01-post-action-menu.webp",
+        "https://cdn.getrocketapp.io/metadata/screenshots/02-reels-action-menu.webp",
+        "https://cdn.getrocketapp.io/metadata/screenshots/03-profile-tools.webp",
+        "https://cdn.getrocketapp.io/metadata/screenshots/04-grid-feed-customization.webp",
+        "https://cdn.getrocketapp.io/metadata/screenshots/05-story-save-actions.webp",
+        "https://cdn.getrocketapp.io/metadata/screenshots/06-tab-bar-settings.webp"
+      ],
+      "screenshots": [
+        {
+          "imageURL": "https://cdn.getrocketapp.io/metadata/screenshots/01-post-action-menu.webp"
+        },
+        {
+          "imageURL": "https://cdn.getrocketapp.io/metadata/screenshots/02-reels-action-menu.webp"
+        },
+        {
+          "imageURL": "https://cdn.getrocketapp.io/metadata/screenshots/03-profile-tools.webp"
+        },
+        {
+          "imageURL": "https://cdn.getrocketapp.io/metadata/screenshots/04-grid-feed-customization.webp"
+        },
+        {
+          "imageURL": "https://cdn.getrocketapp.io/metadata/screenshots/05-story-save-actions.webp"
+        },
+        {
+          "imageURL": "https://cdn.getrocketapp.io/metadata/screenshots/06-tab-bar-settings.webp"
+        }
+      ],
+      "category": "social",
+      "tintColor": "F99131",
+      "appPermissions": {
+        "entitlements": [
+          "aps-environment"
+        ],
+        "privacy": {
+          "NSAdvertisingAttributionReportEndpoint": "https://facebook.com",
+          "NSBluetoothAlwaysUsageDescription": "This allows your phone to find and connect to the glasses using a Bluetooth connection.",
+          "NSFocusStatusUsageDescription": "This allows Instagram to check to see if you\u2019ve been missing notifications from friends. You can always change this later in settings.",
+          "NSCameraUsageDescription": "Instagram uses your device's camera to do things like help you take photos, record videos and use effects.",
+          "NSUserTrackingUsageDescription": "This helps Instagram personalize ads we show you.",
+          "NSPhotoLibraryAddUsageDescription": "This lets you save photos and videos to your Camera Roll.",
+          "NSLocalNetworkUsageDescription": "Used to discover and connect to compatible streaming devices on your Wi-Fi network.",
+          "NSLocationUsageDescription": "Instagram uses this to make some features work, personalize content and help people find places. You can change your preferences at any time in your device settings.",
+          "NSCalendarsUsageDescription": "This will let Instagram sync events to your calendar.",
+          "NSMicrophoneUsageDescription": "Instagram uses your device's microphone to do things like help you record videos and preview audio effects.",
+          "NSLocationWhenInUseUsageDescription": "Instagram uses this to make some features work, personalize content and help people find places. You can change your preferences at any time in your device settings.",
+          "NSCalendarsWriteOnlyAccessUsageDescription": "This will let Instagram sync events to your calendar.",
+          "NSFaceIDUsageDescription": "Enable Face ID for quick and secure authentication on Instagram.",
+          "NSLocationAlwaysAndWhenInUseUsageDescription": "Instagram uses this to make some features work, personalize content and help people find places. You can change your preferences at any time in your device settings.",
+          "NSContactsUsageDescription": "Instagram will use your contacts to suggest people and things you care about, and offer a better service. Your contacts will be periodically synced and securely stored on Instagram\u2019s servers.",
+          "NSPhotoLibraryUsageDescription": "Instagram uses access to your camera roll to do things like help you share photos and videos to Instagram, apply effects and suggest photos and videos to share."
+        }
+      },
+      "versions": [
+        {
+          "version": "458.0.0",
+          "marketingVersion": "4.27.6",
+          "date": "2026-12-08T11:35:48Z",
+          "localizedDescription": "This update adds support for the latest app update. \u2728\n\n- Fixed Stories tray not showing in Grid Feed.\n- Fixed Reels Auto-scroll failing to advance when a Reel finishes.\n- Fixed \u201cDisable doomscrolling\u201d.\n- Fixed links in comments failing to open when \u201cClickable links\u201d is enabled.\n- Fixed \u201cUnlimited Instant replays.\u201d\n- Fixed \"Save\" and \"Mark as seen\" controls for disappearing photos and videos in DMs.",
+          "downloadURL": "https://api.getrocketapp.io/download/sideload/6a457dec",
+          "size": 312824826,
+          "minOSVersion": "16.0",
+          "buildVersion": "1131889785"
+        },
+        {
+          "version": "457.1.0",
+          "marketingVersion": "4.27.5",
+          "date": "2026-12-06T21:01:11Z",
+          "localizedDescription": "This update fixes viewing Stories anonymously. \u2728\n\nFixed Stories still appearing unseen in the tray when \u201cAuto-mark as seen (locally)\u201d was enabled.",
+          "downloadURL": "https://api.getrocketapp.io/download/sideload/ae8eca0f",
+          "size": 305226801,
+          "minOSVersion": "16.0",
+          "buildVersion": "1129899300"
+        }
+      ],
+      "version": "458.0.0",
+      "versionDate": "2026-12-08T11:35:48Z",
+      "versionDescription": "This update adds support for the latest app update. \u2728\n\n- Fixed Stories tray not showing in Grid Feed.\n- Fixed Reels Auto-scroll failing to advance when a Reel finishes.\n- Fixed \u201cDisable doomscrolling\u201d.\n- Fixed links in comments failing to open when \u201cClickable links\u201d is enabled.\n- Fixed \u201cUnlimited Instant replays.\u201d\n- Fixed \"Save\" and \"Mark as seen\" controls for disappearing photos and videos in DMs.",
+      "downloadURL": "https://api.getrocketapp.io/download/sideload/6a457dec",
+      "size": 312824826
+    },
+    {
+      "name": "EeveeSpotifyReincarnated",
+      "bundleIdentifier": "com.spotify.client",
+      "developerName": "SideloadLabs",
+      "downloadURL": "https://files.catbox.moe/spu47h.ipa",
+      "iconURL": "https://files.catbox.moe/9fgova.JPG",
+      "localizedDescription": "Spotify Version: v9.2.2, EeveeSpotify Version: 7.5.1 Unpatched Version, pls use this if on Altstore/Sidestore, free cert",
+      "size": 160000000,
+      "subtitle": "This tweak makes Spotify think you have a Premium subscription, granting free listening, just like Spotilife, and provides some additional features like custom lyrics.",
+      "tintColor": "1DB954",
+      "version": "9.2.2",
+      "versionDate": "2026-11-15",
+      "versionDescription": "Updated to Spotify v9.2.2, Full release notes on github",
+      "versions": [
+        {
+          "version": "9.2.2",
+          "date": "2026-12-1",
+          "localizedDescription": "Updated to Spotify v9.2.2, Full release notes on github",
+          "downloadURL": "https://files.catbox.moe/spu47h.ipa",
+          "size": 160000000
+        }
+      ]
+    },
+    {
+      "name": "Stremio",
+      "bundleIdentifier": "com.stremio.pal",
+      "developerName": "Stremio",
+      "subtitle": "Freedom to stream.",
+      "localizedDescription": "Stremio \u2014 a modern media center for movies, series, live TV and web channels. Expand your content library with the add-on system. Requires iPhone and iPad, iOS 13.0+. NOTE: Some features such as Apple Login and Handoff do not work in the sideloaded version.",
+      "iconURL": "https://gorlev.github.io/stremio-altstore/stremio-icon-512.png",
+      "tintColor": "7055D9",
+      "category": "entertainment",
+      "screenshots": {
+        "iphone": [
+          "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/6a/ee/19/6aee194d-7b33-aaab-b3bf-64b9773e6120/login.png/1242x2688ss.jpg",
+          "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/8a/9d/46/8a9d46c5-68f5-4396-7e97-a0fdc2e4c99b/7A634238-A47C-4B30-9373-0EDCE5E01D8C.png/1242x2688ss.jpg",
+          "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/e0/3b/96/e03b96c3-e1a5-ad13-b45a-a267cf9860a5/D1DC7867-6EE9-4837-919E-81902FC3344F.png/1242x2688ss.jpg",
+          "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/9d/ec/de/9decdee5-5e8c-4ac8-f213-6cd259ce7eeb/5EA57C1E-F7EC-4C2D-AC9A-771814B51ED4.png/1242x2688ss.jpg"
+        ],
+        "ipad": [
+          {
+            "imageURL": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/71/54/b9/7154b96c-b3e1-148b-0711-b5c26c6dc280/login-ipad.png/2048x2732ss.jpg",
+            "width": 2048,
+            "height": 2732
+          },
+          {
+            "imageURL": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/7d/ae/9c/7dae9cc9-d812-92df-46a3-301fc6b6ce1a/9B597930-50BE-4D8E-AEEC-EEF762C1E768.png/2048x2732ss.jpg",
+            "width": 2048,
+            "height": 2732
+          },
+          {
+            "imageURL": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/76/0d/24/760d2486-cdb1-5935-3d98-f21e695d7151/9A77F888-EADE-4EEB-9549-EDDA02E1BEE3.png/2048x2732ss.jpg",
+            "width": 2048,
+            "height": 2732
+          },
+          {
+            "imageURL": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/40/2b/cd/402bcd56-0df9-17c3-508b-b19540d6205e/D452C7D4-67E6-4AFF-BA25-3DF914C326DA.png/2048x2732ss.jpg",
+            "width": 2048,
+            "height": 2732
+          }
+        ]
+      },
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "versions": [
+        {
+          "version": "2.1.4",
+          "buildVersion": "29",
+          "date": "2026-12-07",
+          "localizedDescription": "Features\n\n- Added subtitle Auto Sync in the player to automatically align subtitle timing with the video.\n- Added instant title suggestions and recent search history to Search.\n- Redesigned the Downloads page with updated filters, cards, progress controls, and Liquid Glass styling on supported systems.\n- Added a configurable Profile Lock timeout setting for master profiles.\n- Updated iOS add-on discovery to use the shared community add-on catalog.",
+          "downloadURL": "https://dl.strem.io/apple/2.1.4b29/ios/stremio_iOS.ipa",
+          "size": 88270094,
+          "sha256": "9112e942a4ab493586941fd6e3b5a642655e2fd762b01101b09b902cec18251c",
+          "minOSVersion": "15.0"
+        },
+        {
+          "version": "2.1.3",
+          "buildVersion": "28",
+          "date": "2026-11-23",
+          "localizedDescription": "Features\n\n- Redesigned toast notifications with adaptive layouts and Liquid Glass styling on supported systems.\n- Added dismissible toast cards with swipe gestures and stacked notifications.\n- Added in-app notifications and modals with artwork and action buttons.\n\nFixes\n\n- Dialogs now appear one at a time, preventing announcements, profile selection, subtitle prompts and add-on confirmations from conflicting.\n- Preserved rounded-button styling on Mac, including Liquid Glass effects on supported versions and custom backgrounds on macOS 12.",
+          "downloadURL": "https://dl.strem.io/apple/2.1.3b28/ios/stremio_iOS.ipa",
+          "size": 88297123,
+          "sha256": "8cae780dbf9e407bd7a0960beba1d601b5ed8d0ea148e4af17544d41772f1e09",
+          "minOSVersion": "15.0"
+        },
+        {
+          "version": "2.1.2",
+          "buildVersion": "27",
+          "date": "2026-11-17",
+          "localizedDescription": "New\n\n- Added an option in Appearance settings to show titles below catalog posters.\n- Play HTTP, HTTPS and magnet links directly by pasting them into Search.\n- Added an experimental version streaming server which was rewritten in rust, available in Advanced settings and requiring an app restart.\n- Added Native Player as an external player, with playback progress syncing back to Stremio.\n\nFixes\n\n- Fixed title-preview action buttons when using the app as a guest.\n- Torrent status now shows peer counts and download speed even when a stream has no file index.\n- Clarified warnings explaining why software decoding is being used (interlaced videos).",
+          "downloadURL": "https://dl.strem.io/apple/2.1.2b27/ios/stremio_iOS.ipa",
+          "size": 88256855,
+          "sha256": "6e4126bc1afeaf5bb9abd97c230a341e2eecf26e37b0ed41ce5b5852e39bd37a",
+          "minOSVersion": "15.0"
+        },
+        {
+          "version": "2.1.1",
+          "buildVersion": "25",
+          "date": "2026-10-31",
+          "localizedDescription": "New\n\n- Playback speed is now remembered separately for each stream.\n- Selected audio and subtitle tracks are remembered for each stream, including when subtitles are turned off.\n- Subtitle delay is remembered for each stream, and Live Sync changes apply immediately.\n- External subtitles can now be moved vertically with a position control.\n\nRedesigned\n\n- Add-on cards on iOS and macOS now have a cleaner layout with clearer actions.\n- The add-on installation flow now opens as a content-sized sheet with an improved layout and clearer trust information.\n\nImprovements\n\n- Infuse playback progress now syncs back to Stremio.\n- Player controls better respect safe areas, camera regions and different screen layouts.\n- Subtitles no longer overlap playback buttons.\n- Torrent status no longer conflicts with the title, while loading statistics remain correctly positioned.\n\nFixes\n\n- Fixed the player hanging when opened on iOS 15.\n- Fixed the play button remaining hidden after seeking.\n- The F key now toggles fullscreen on Mac.\n- Fixed ASS subtitles not rendering correctly in KSPlayer.\n- Fixed player filter and dropdown buttons sometimes ignoring taps.\n- Fixed title-preview actions being compressed and removed unnecessary spacing when filters are hidden.\n- Fixed add-ons showing an incorrect protected warning after being uninstalled.\n- Fixed loading torrent statistics appearing in the wrong position.\n- Fixed profile PIN errors disappearing too quickly; the error now remains until the next input.\n- Capitalized add-on types when a translation is unavailable.",
+          "downloadURL": "https://dl.strem.io/apple/2.1.1b25/ios/stremio_iOS.ipa",
+          "size": 84752072,
+          "sha256": "1182428e8ba369e7f048fa1651b374a49ff6801e8f35350d0f95d78a41a067d6",
+          "minOSVersion": "15.0"
+        },
+        {
+          "version": "2.1.0",
+          "buildVersion": "24",
+          "date": "2026-10-21",
+          "localizedDescription": "New\n\n- Calendar with month navigation and a daily agenda of upcoming episodes.\n- Discover previews: tap a title to see its details inline, with trailer, library, watched and rating actions, without leaving Discover.\n- Add-ons that receive your watch activity now show a warning and ask you to confirm before you install them.\n- Support for foldable iPhones, with adaptive layouts for playback, login, account, profile picker and stream lists that keep content clear of the camera area.\n- Hover, focus and press feedback on posters.\n\nRedesigned\n\n- Settings: grouped by task, with dedicated pages and adaptive sidebar navigation.\n- Title details: richer metadata, new action buttons, artwork that fades into the background and a consistent info line for episodes.\n- Player controls on iOS and macOS, with adaptive layouts, glass styling and refreshed Next Episode and Skip Intro popups.\n- Subtitle menu: picking a language now selects its first subtitle automatically.\n- Subtitle Live Sync (Supporters): cue search, applied delay and cue timing details.\n- Profile picker (Supporters) on iOS.\n- Native menus replace the custom dropdown sheets on iOS and macOS.\n- Poster sizes and loading placeholders now match across all catalogs.\n- Updated add-ons icon in the navigation bar and profile menu.\n\nImprovements\n\n- Discover shows every filter a catalog supports, sizes its filter bar to fit and shows an error when a page fails to load.\n- Discover shows a loading indicator while more titles load and keeps your focus in place.\n- Stream lists tell apart several configured copies of the same add-on.\n- Library keeps its state when you switch tabs and shows a loading state until it's ready.\n- Downloads: better retries and HTTP error handling. Resuming works correctly after a cancel, and storage cleanup only touches downloads.\n- Settings stays in sync with the app: external player choices, Low Data Mode status and stream filter presets.\n- Settings shows subtitle opacity as a percentage, rows show their current value, and only player options your device supports are listed.\n- Your seek duration setting is now used everywhere, including hold-to-seek.\n- Cinemeta configuration opens inside the app.\n- Faster title details, stream lists, player and subtitle rendering.\n- On iPad and Mac, selecting the current sidebar item again behaves like tapping the current tab.\n- On iPad, action menus open from the button you tapped.\n- Larger close buttons, toolbars that follow the app's tint, and chip rows that fade out at the edges.\n\nFixes\n\n- Subtitles: fixed overlapping cues, automatic track selection (including embedded tracks), style changes not applying, format detection, handling of broken files and duplicate subtitle entries.\n- More reliable video file matching for subtitles.\n- Audio fallback now respects your secondary language preference.\n- Catalog titles no longer repeat across pages.\n- Fixed Discover filters, catalog links, navigation state and scroll position when you open a new catalog.\n- Player: fixed it reporting ready too early, wrong loading transitions, timeline marker positions, native player presentation, the navigation bar showing during playback and back button spacing on iPhone. Also fixed the Next Episode popup on narrow screens and leftover screens after closing the player.\n- External players no longer leave stale callbacks behind after playback.\n- No more misleading error messages while offline, and better handling of library sync errors.\n- Login: fixed placeholders, the password visibility toggle, keyboard focus, cancelling link login and the sign-in button position on Mac.\n- Opening an episode directly keeps series navigation, and episode progress bars are correct.\n- Spoiler episode thumbnails stay blurred.\n- Fixed where catalog loading rows appear, the watched indicator overlapping badges and poster selection sticking after a tap on iPhone.\n- Settings: fixed layout after rotation on iPad, dropdown sizing and rows collapsing with an avatar.\n- Fixed tool\n\n(truncated)",
+          "downloadURL": "https://dl.strem.io/apple/2.1.0b24/ios/stremio_iOS.ipa",
+          "size": 84705521,
+          "sha256": "8695db7170e8a7e3976556355cf0e27e3834905ab8559d2cc5203fb20e25eef4",
+          "minOSVersion": "15.0"
+        },
+        {
+          "version": "2.0.8",
+          "buildVersion": "23",
+          "date": "2026-09-10",
+          "localizedDescription": "feat: Added P2P/torrent downloads with improved persistence and restoration.\nfeat: Added download exporting and sharing with external apps.\nfeat: Added quick access to Downloads from the profile picker.\nfeat: Added live torrent statistics for peers, download speed, and completion.\nfeat: Added vertical swipe controls for brightness and volume.\nfeat: Added visual feedback for double-tap seeking.\nfeat: Added support for Gravatar profile pictures.\nfeat: Added Cinemeta configuration for eligible profiles.\nfeat: Added streaming server cache size and torrent performance settings.\nfeat: Added warnings when system configuration may limit download functionality.\nfix: Fixed tap-to-open and pause actions in Download Live Activities on iOS 17.0 and 17.1.\nfix: Continue Watching now starts playback directly at the saved position instead of seeking twice.\nfix: Fixed automatic subtitle selection and ensured subtitles refresh correctly when switching episodes.\nfix: Fixed a KSPlayer crash when leaving playback on iOS 15 and macOS 12.\nfix: Fixed the bottom navigation bar remaining visible on iOS 17 and earlier.\nfix: Fixed playback when opening videos from Downloads or deep links.\nfix: Improved player startup and local streaming server reliability.\nfix: Improved Picture in Picture compatibility on macOS 27.\n\nWith the release of iOS 27 and Xcode 27, support for macOS 11 and iOS 14 or earlier is no longer possible. iOS 15 and macOS 12 will become the minimum supported versions when support for iPhone Duo begins.",
+          "downloadURL": "https://dl.strem.io/apple/2.0.8b23/ios/stremio_iOS.ipa",
+          "size": 78506200,
+          "sha256": "a98c31059825132e64b5ef73e9fd525411803d437f1920a0da73633ebd6d8319",
+          "minOSVersion": "13.0"
+        },
+        {
+          "version": "2.0.7",
+          "buildVersion": "22",
+          "date": "2026-08-24",
+          "localizedDescription": "feat: add download Live Activities on iOS 16.2 and later\nfeat: add in-app storage management for reviewing and clearing cached data\nfeat: add subtitle Live Sync for quickly correcting subtitle timing\nfeat: scroll to the top when the active tab is tapped again\nfeat: add gradient fade edges to the profile picker\nfix: correct toast positioning\nfix: refresh content correctly after selecting a profile\nfix: prevent Discover crashes and resolve the \u201cSee All\u201d loading race condition\nfix: prevent downloads from becoming stuck in a frozen state\nfix: resume interrupted downloads when selecting \u201cRetry\u201d\nfix: open the offline copy when a downloaded video URL is selected\nfix: warn when hardware decoding is unavailable and software decoding is used\nfix: correct subtitle offset behavior\nfix: detect external displays when the app initially launches\nfix: hide video content from app-switcher snapshots\nfix: make play and pause respond immediately when the controls are hidden\nfix: improve KSPlayer playback of high-bitrate content\n\n### About Live Activities\n\nDownload Live Activities require iOS 16.2 or later. Due to iOS background-execution restrictions, live progress reporting may pause around 30 seconds after the app enters the background. The download will continue, and the Live Activity will update when it completes or fails.\n\nA future update is planned to support background torrent downloading on iOS 26 and later. On older iOS versions, opening a video in Picture in Picture can keep the app running while a download continues.",
+          "downloadURL": "https://dl.strem.io/apple/2.0.7b22/ios/stremio_iOS.ipa",
+          "size": 78704513,
+          "sha256": "cddfe220ce1f0c3befaf29eff9d7c3fe9cdb737bbac4353468169ba0d28b2c0f",
+          "minOSVersion": "13.0"
+        },
+        {
+          "version": "2.0.6",
+          "buildVersion": "21",
+          "date": "2026-07-22",
+          "localizedDescription": "feat: new desktop like UI for player and navigation on iPadOS",
+          "downloadURL": "https://dl.strem.io/apple/2.0.6b21/ios/stremio_iOS.ipa",
+          "size": 75942223,
+          "sha256": "3ff786e83de059293d57378a742c4b70d069fa745133b5f909ea0e060dabf10d",
+          "minOSVersion": "13.0"
+        },
+        {
+          "version": "2.0.5",
+          "buildVersion": "20",
+          "date": "2026-07-22",
+          "localizedDescription": "Stremio 2.0.5 (build 20).",
+          "downloadURL": "https://dl.strem.io/apple/2.0.5b20/ios/stremio_iOS.ipa",
+          "size": 76251082,
+          "sha256": "791f09fe5ff5190a56703cdf0101d905b305000f90fcd5bdb8eec149edd9665a",
+          "minOSVersion": "13.0"
+        },
+        {
+          "version": "2.0.4",
+          "buildVersion": "19",
+          "date": "2026-07-10",
+          "localizedDescription": "Stremio 2.0.4 (build 19).",
+          "downloadURL": "https://dl.strem.io/apple/2.0.4b19/ios/stremio_iOS.ipa",
+          "size": 76237174,
+          "sha256": "ed04112b86196596abb1f6a96a96246b9701edf9e3666f4cb3a348e4bdff01d5",
+          "minOSVersion": "13.0"
+        },
+        {
+          "version": "2.0.3",
+          "buildVersion": "18",
+          "date": "2026-07-09",
+          "localizedDescription": "feat: native Stremio app for macOS\nfeat: automatic macOS updates with delta update support\nfeat: update notices for outdated app versions\nfeat: experimental Picture in Picture support on macOS and tvOS\nfeat: improved KSPlayer Picture in Picture support\nfeat: privacy-friendly crash analytics, configurable from settings\nfeat: bottom toast notifications\nfeat: OLED dark background setting\n\nPlayback Fixes\nfix: show VLC buffering state correctly\nfix: prevent VLC playback startup and end-of-video deadlocks\nfix: prevent seek controls from getting stuck\nfix: fix crashes while seeking\nfix: keep video visible when replacing KSPlayer media\nfix: show an error message when playback fails\nfix: avoid lockups after autoplay finishes a video\nfix: clean up player animations and timers after closing playback\nfix: keep profile lock from interrupting active playback or Picture in Picture\nfix: repair Infuse callback handling\n\nInterface Fixes\nfix: stabilize Settings layout, backgrounds, separators, and account rows\nfix: improve loading and playback-error overlay layout\nfix: improve filter button row edge fade",
+          "downloadURL": "https://dl.strem.io/apple/2.0.3b18/ios/stremio_iOS.ipa",
+          "size": 76228970,
+          "sha256": "f23c50e52756d90573c3328d7f5bb2bc5930b1fe478bf7318013d83a80cfd37a",
+          "minOSVersion": "13.0"
+        },
+        {
+          "version": "2.0.2",
+          "buildVersion": "17",
+          "date": "2026-06-19",
+          "localizedDescription": "fix: titles not showing on board and search",
+          "downloadURL": "https://dl.strem.io/apple/2.0.2b17/ios/stremio_iOS.ipa",
+          "size": 78053554,
+          "sha256": "1194ab49a3b0b502d7c7395630c10c4b7c66cbac5ee73abce0a509bccb65f64f",
+          "minOSVersion": "13.0"
+        }
+      ],
+      "version": "2.1.4",
+      "versionDate": "2026-12-07",
+      "versionDescription": "Features\n\n- Added subtitle Auto Sync in the player to automatically align subtitle timing with the video.\n- Added instant title suggestions and recent search history to Search.\n- Redesigned the Downloads page with updated filters, cards, progress controls, and Liquid Glass styling on supported systems.\n- Added a configurable Profile Lock timeout setting for master profiles.\n- Updated iOS add-on discovery to use the shared community add-on catalog.",
+      "downloadURL": "https://dl.strem.io/apple/2.1.4b29/ios/stremio_iOS.ipa",
+      "size": 88270094,
+      "minOSVersion": "15.0",
+      "screenshotURLs": [
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/6a/ee/19/6aee194d-7b33-aaab-b3bf-64b9773e6120/login.png/1242x2688ss.jpg",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/8a/9d/46/8a9d46c5-68f5-4396-7e97-a0fdc2e4c99b/7A634238-A47C-4B30-9373-0EDCE5E01D8C.png/1242x2688ss.jpg",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/e0/3b/96/e03b96c3-e1a5-ad13-b45a-a267cf9860a5/D1DC7867-6EE9-4837-919E-81902FC3344F.png/1242x2688ss.jpg",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/9d/ec/de/9decdee5-5e8c-4ac8-f213-6cd259ce7eeb/5EA57C1E-F7EC-4C2D-AC9A-771814B51ED4.png/1242x2688ss.jpg",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/71/54/b9/7154b96c-b3e1-148b-0711-b5c26c6dc280/login-ipad.png/2048x2732ss.jpg",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/7d/ae/9c/7dae9cc9-d812-92df-46a3-301fc6b6ce1a/9B597930-50BE-4D8E-AEEC-EEF762C1E768.png/2048x2732ss.jpg",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/76/0d/24/760d2486-cdb1-5935-3d98-f21e695d7151/9A77F888-EADE-4EEB-9549-EDDA02E1BEE3.png/2048x2732ss.jpg",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/40/2b/cd/402bcd56-0df9-17c3-508b-b19540d6205e/D452C7D4-67E6-4AFF-BA25-3DF914C326DA.png/2048x2732ss.jpg"
+      ]
+    },
+    {
+      "name": "YTKACE",
+      "bundleIdentifier": "com.google.ios.youtube",
+      "developerName": "itzzace0",
+      "version": "21.51.1",
+      "versionDate": "2026-12-22T20:47:35Z",
+      "versionDescription": "21.51.1",
+      "downloadURL": "https://github.com/mrdrvt99/YouProEXTRA/releases/download/ytkace-ipa3/YTKACE_21.51.1_1.3.1.ipa",
+      "localizedDescription": "[YTKACE] YouTube 21.51.1 | YTKACE_21.51.1_1.3.1\n\n### Latest Release, ENJOY!!\r\n#### A YouTube enhancer for iOS with downloads, iSponsorBlock, DeArrow, player controls, and interface customization.\r\n> [!NOTE]\r\n> - \ud83d\udcdd[v1.3.1 release notes](https://github.com/itzzace/ytkace/releases/tag/v1.3.1)\r\n> - \ud83d\udcfa Functional YT Cast \r\n> - \ud83d\udd3dSet Download Button to Both in settings to enable Downloads. \r\n> - \ud83d\udd28 Full reinstall is recommended if there's glitches/black screens. \r\n>\r\n> - - -\r\n>\r\n> #### Extra Tweaks:\r\n> - `YouPip` `YTUHD` `YTABConfig` `YouQuality` `YouChooseQuality`  `YouGetCaption` `YTweaks` `YTLowContrastMode` \r\n> -  `DontEatMyContent` `Return-YouTube-Dislikes` `Open in YouTube (Safari Extension)` `VolumeBoostYT`\r\n\r\n> [!WARNING]\r\n> -  21.34.3+ builds require iOS 17+ now.",
+      "iconURL": "https://raw.githubusercontent.com/mrdrvt99/Altstore-Repository/main/assets/YouTube.png",
+      "tintColor": "FF0000",
+      "isLanZouCloud": 0,
+      "size": 142897146,
+      "type": 1,
+      "appPermissions": {
+        "entitlements": [
+          "aps-environment",
+          "com.apple.developer.associated-domains",
+          "com.apple.security.application-groups",
+          "keychain-access-groups",
+          "com.apple.developer.siri",
+          "com.apple.developer.coremedia.allow-alternate-video-decoder-selection",
+          "com.apple.developer.usernotifications.time-sensitive",
+          "com.apple.developer.usernotifications.communication",
+          "com.apple.developer.networking.multicast",
+          "get-task-allow"
+        ],
+        "privacy": {
+          "NSCameraUsageDescription": "Used to record and upload videos to YouTube.",
+          "NSMicrophoneUsageDescription": "Used to record audio for videos.",
+          "NSPhotoLibraryUsageDescription": "Used to upload photos and videos from your library.",
+          "NSPhotoLibraryAddUsageDescription": "Used to save videos to your photo library.",
+          "NSAppleMusicUsageDescription": "Allows access to Apple Music for background playback and media features.",
+          "NSBluetoothPeripheralUsageDescription": "Used for connecting to Bluetooth devices.",
+          "NSLocalNetworkUsageDescription": "Used to discover and connect to devices on your local network."
+        }
+      },
+      "versions": [
+        {
+          "version": "21.51.1",
+          "date": "2026-12-22T20:47:35Z",
+          "localizedDescription": "21.51.1",
+          "downloadURL": "https://github.com/mrdrvt99/YouProEXTRA/releases/download/ytkace-ipa3/YTKACE_21.51.1_1.3.1.ipa",
+          "size": 142897146
+        }
+      ],
+      "subtitle": "[YTKACE] YouTube 21.51.1 | YTKACE_21.51.1_1.3.1\n\n### Latest Release, ENJOY!!\r\n#### A YouTube enhancer for iOS with downloads, iSponsorBlock, DeArrow, player controls, and interface customization.\r\n> [!NOTE]\r\n> - \ud83d\udcdd[v1.3.1 release notes](https://github.com/itzzace/ytkace/releases/tag/v1.3.1)\r\n> - \ud83d\udcfa Functional YT Cast \r\n> - \ud83d\udd3dSet Download Button to Both in settings to enable Downloads. \r\n> - \ud83d\udd28 Full reinstall is recommended if there's glitches/black screens. \r\n>\r\n> - - -\r\n>\r\n> #### Extra Tweaks:\r\n> - `YouPip` `YTUHD` `YTABConfig` `YouQuality` `YouChooseQuality`  `YouGetCaption` `YTweaks` `YTLowContrastMode` \r\n> -  `DontEatMyContent` `Return-YouTube-Dislikes` `Open in YouTube (Safari Extension)` `VolumeBoostYT`\r\n\r\n> [!WARNING]\r\n> -  21.34.3+ builds require iOS 17+ now."
+    },
+    {
+      "name": "YTMACE",
+      "bundleIdentifier": "com.google.ios.youtubemusic",
+      "developerName": "itzzace0",
+      "version": "9.51.1",
+      "versionDate": "2026-12-19T23:25:03Z",
+      "versionDescription": "9.51.1",
+      "downloadURL": "https://github.com/mrdrvt99/ytmace/releases/download/v0.2.0/YTMACE_0.2.0_YouTubeMusic_9.51.1.ipa",
+      "localizedDescription": "YTMACE 0.2.0 | YouTube Music 9.51.1 | YTMACE_0.2.0_YouTubeMusic_9.51.1\n\nWhat's new:\n\u2022 Built on YouTube Music 9.51\n\u2022 Experiments: turn YouTube Music's test features on or off, with search and topic filters (Settings \u203a Experiments)\n\u2022 Save Cover: hold the artwork in the player to save the album art to Photos (Player)\n\u2022 Low Contrast: softer text and icons in dark mode, in gray or a color you pick (Appearance)\n\u2022 iPhone Duo Layout: pages are no longer cut off by the clock column (Appearance)\n\u2022 iPhone Duo System Tab Bar: show the tabs in the side bar next to the clock (Appearance)\n\nFixed:\n\u2022 Mini player sitting a whole tab bar too high on some iPhones\n\u2022 + New button in Library hidden behind the mini player\n\u2022 Download button doing nothing on some accounts\n\u2022 Glass tab bar showing the wrong tab selected after quick drags\n\u2022 Renamed tabs showing up blank\n\nThe IPA is built on YouTube Music 9.51 and needs iOS 17 or newer.",
+      "iconURL": "https://raw.githubusercontent.com/mrdrvt99/Altstore-Repository/main/assets/YTMusic.png",
+      "tintColor": "FF0000",
+      "isLanZouCloud": 0,
+      "size": 106334662,
+      "type": 1,
+      "appPermissions": {
+        "entitlements": [
+          "aps-environment",
+          "com.apple.developer.associated-domains",
+          "com.apple.security.application-groups",
+          "keychain-access-groups",
+          "com.apple.developer.siri",
+          "com.apple.developer.coremedia.allow-alternate-video-decoder-selection",
+          "com.apple.developer.usernotifications.time-sensitive",
+          "com.apple.developer.usernotifications.communication",
+          "com.apple.developer.networking.multicast",
+          "get-task-allow"
+        ],
+        "privacy": {
+          "NSAppleMusicUsageDescription": "Allows access to Apple Music for background playback and media features.",
+          "NSBluetoothPeripheralUsageDescription": "Used for connecting to Bluetooth headphones and audio devices.",
+          "NSLocalNetworkUsageDescription": "Used to discover and cast audio to devices on your local network."
+        }
+      },
+      "versions": [
+        {
+          "version": "9.51.1",
+          "date": "2026-12-19T23:25:03Z",
+          "localizedDescription": "9.51.1",
+          "downloadURL": "https://github.com/mrdrvt99/ytmace/releases/download/v0.2.0/YTMACE_0.2.0_YouTubeMusic_9.51.1.ipa",
+          "size": 106334662
+        }
+      ],
+      "subtitle": "YTMACE 0.2.0 | YouTube Music 9.51.1 | YTMACE_0.2.0_YouTubeMusic_9.51.1\n\nWhat's new:\n\u2022 Built on YouTube Music 9.51\n\u2022 Experiments: turn YouTube Music's test features on or off, with search and topic filters (Settings \u203a Experiments)\n\u2022 Save Cover: hold the artwork in the player to save the album art to Photos (Player)\n\u2022 Low Contrast: softer text and icons in dark mode, in gray or a color you pick (Appearance)\n\u2022 iPhone Duo Layout: pages are no longer cut off by the clock column (Appearance)\n\u2022 iPhone Duo System Tab Bar: show the tabs in the side bar next to the clock (Appearance)\n\nFixed:\n\u2022 Mini player sitting a whole tab bar too high on some iPhones\n\u2022 + New button in Library hidden behind the mini player\n\u2022 Download button doing nothing on some accounts\n\u2022 Glass tab bar showing the wrong tab selected after quick drags\n\u2022 Renamed tabs showing up blank\n\nThe IPA is built on YouTube Music 9.51 and needs iOS 17 or newer."
     }
   ],
   "userInfo": {}
