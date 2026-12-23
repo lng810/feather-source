@@ -123,6 +123,26 @@ def fetch_json(url: str) -> dict:
     with urllib.request.urlopen(req, timeout=20) as resp:
         return json.loads(resp.read().decode("utf-8"))
 
+def send_ntfy(title: str, body: str) -> None:
+    topic = os.environ.get("NTFY_TOPIC", "").strip()
+    if not topic:
+        return
+    try:
+        req = urllib.request.Request(
+            f"https://ntfy.sh/{topic}",
+            data=body.encode("utf-8"),
+            method="POST",
+            headers={
+                "Title": title,
+                "Tags": "package,iphone",
+                "Click": SOURCE_URL,
+            },
+        )
+        with urllib.request.urlopen(req, timeout=15) as resp:
+            print(f"Sent ntfy alert ({resp.status})", flush=True)
+    except Exception as exc:
+        print(f"Failed to send ntfy alert: {exc}", flush=True)
+
 
 def normalize_app(app: dict) -> dict:
     """Ensure both AltStore v1 top-level fields and v2 versions[] exist for Feather."""
@@ -332,11 +352,26 @@ async def main():
     external_merged, ext_changed = merge_external_apps(existing_apps)
     new_apps = [tg_apps_by_name[t["name"]] for t in TARGETS if t["name"] in tg_apps_by_name] + external_merged
 
+    old_versions = {a.get("name"): a.get("version") for a in existing_apps}
+    updates = []
+    for app in new_apps:
+        name = app.get("name")
+        new_ver = app.get("version")
+        old_ver = old_versions.get(name)
+        if new_ver and new_ver != old_ver:
+            if old_ver:
+                updates.append(f"{name}: {old_ver} -> {new_ver}")
+            else:
+                updates.append(f"{name}: {new_ver} (added)")
+
     if changed or ext_changed or new_apps != existing_apps:
         source["apps"] = new_apps
         OUT_JSON.write_text(json.dumps(source, indent=2), encoding="utf-8")
         STATE_FILE.write_text(json.dumps(state, indent=2), encoding="utf-8")
         print(f"Updated apps.json with {len(new_apps)} apps.", flush=True)
+        if updates:
+            title = f"{len(updates)} app update(s) in LNG810's Source"
+            send_ntfy(title, "\n".join(updates))
     else:
         print("Everything is already up to date.", flush=True)
 
