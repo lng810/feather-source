@@ -3,30 +3,32 @@
   "identifier": "com.lng810.feather-source",
   "subtitle": "Auto-updated for Feather",
   "description": "Automatically synced from Telegram.",
-  "tintColor": "#FE2C55",
+  "iconURL": "https://avatars.githubusercontent.com/u/312393257?s=96&v=4",
+  "sourceURL": "https://raw.githubusercontent.com/lng810/feather-source/refs/heads/main/apps.json",
   "apps": [
     {
       "name": "InfiniTok",
       "bundleIdentifier": "com.zhiliaoapp.musically",
       "developerName": "SideloadLabs",
+      "downloadURL": "https://github.com/lng810/feather-source/releases/download/infinitok-v48.1.0-1747/Infinitok-patched.ipa",
+      "iconURL": "https://avatars.githubusercontent.com/u/312393257?s=96&v=4",
+      "localizedDescription": "Modified TikTok client from SideloadLabs.",
+      "size": 553159363,
+      "subtitle": "Modified TikTok client from SideloadLabs.",
+      "tintColor": "FE2C55",
       "version": "48.1.0",
       "versionDate": "2026-12-23",
       "versionDescription": "Synced from Telegram (Infinitok-patched.ipa).",
-      "downloadURL": "https://github.com/lng810/feather-source/releases/download/infinitok-v48.1.0-1747/Infinitok-patched.ipa",
-      "localizedDescription": "Modified TikTok client from SideloadLabs.",
-      "size": 553159363,
-      "minOSVersion": "14.0",
       "versions": [
         {
           "version": "48.1.0",
           "date": "2026-12-23",
           "localizedDescription": "Synced from Telegram (Infinitok-patched.ipa).",
           "downloadURL": "https://github.com/lng810/feather-source/releases/download/infinitok-v48.1.0-1747/Infinitok-patched.ipa",
-          "size": 553159363,
-          "minOSVersion": "14.0"
+          "size": 553159363
         }
       ]
     }
   ],
-  "news": []
+  "userInfo": {}
 }
