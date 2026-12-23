@@ -27,7 +27,7 @@ TARGETS = [
         "name": "InfiniTok",
         "match": r"infinitok.*\.ipa$",
         "developer": "SideloadLabs",
-        "iconURL": "https://avatars.githubusercontent.com/u/312393257?s=96&v=4",
+        "iconURL": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/6f/68/66/6f686648-0461-6a4b-03dc-aefd10ff85e1/TikTok_AppIcon26-0-0-1x_U007epad-0-1-0-85-220.png/512x512bb.jpg",
         "description": "Modified TikTok client from SideloadLabs.",
     },
 ]
@@ -81,7 +81,7 @@ async def main():
         "identifier": "com.lng810.feather-source",
         "subtitle": "Auto-updated for Feather",
         "description": "Automatically synced from Telegram.",
-        "iconURL": "https://avatars.githubusercontent.com/u/312393257?s=96&v=4",
+        "iconURL": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/6f/68/66/6f686648-0461-6a4b-03dc-aefd10ff85e1/TikTok_AppIcon26-0-0-1x_U007epad-0-1-0-85-220.png/512x512bb.jpg",
         "sourceURL": "https://raw.githubusercontent.com/lng810/feather-source/refs/heads/main/apps.json",
         "apps": [],
         "userInfo": {},
