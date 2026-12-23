@@ -105,8 +105,17 @@ async def main():
 
             safe_name = re.sub(r"[^A-Za-z0-9._-]", "_", found.file.name)
             ipa_path = Path(safe_name)
-            print(f"Downloading {found.file.name} (msg {found.id})...")
-            await client.download_media(found, file=ipa_path)
+            print(f"Downloading {found.file.name} (msg {found.id}, {found.file.size // (1024*1024)} MB)...", flush=True)
+            last_pct = -10
+            def progress(current, total):
+                nonlocal last_pct
+                if not total:
+                    return
+                pct = int(current * 100 / total)
+                if pct >= last_pct + 10 or pct == 100:
+                    last_pct = pct
+                    print(f"  {pct}% ({current // (1024*1024)}/{total // (1024*1024)} MB)", flush=True)
+            await client.download_media(found, file=ipa_path, progress_callback=progress)
 
             meta = read_ipa_metadata(ipa_path)
             tag = f"{target['key']}-v{meta['version']}-{found.id}"
