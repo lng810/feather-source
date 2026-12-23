@@ -221,6 +221,7 @@ async def main():
         "identifier": "com.lng810.feather-source",
         "subtitle": "All-in-one auto-updated source",
         "description": "InfiniTok (Telegram) + Twitter (NeoFreeBird), Rocket for Instagram, EeveeSpotifyReincarnated, Stremio, YTKACE, and YTMACE.",
+        "iconURL": f"https://raw.githubusercontent.com/{REPO}/refs/heads/main/source-icon.png",
         "sourceURL": SOURCE_URL,
         "apps": [],
         "userInfo": {},
@@ -232,7 +233,7 @@ async def main():
     source["subtitle"] = "All-in-one auto-updated source"
     source["description"] = "InfiniTok (Telegram) + Twitter (NeoFreeBird), Rocket for Instagram, EeveeSpotifyReincarnated, Stremio, YTKACE, and YTMACE."
     source["sourceURL"] = SOURCE_URL
-    source.pop("iconURL", None)
+    source["iconURL"] = f"https://raw.githubusercontent.com/{REPO}/refs/heads/main/source-icon.png"
     source.setdefault("userInfo", {})
 
     existing_apps = source.get("apps", [])
