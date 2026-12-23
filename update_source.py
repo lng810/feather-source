@@ -78,6 +78,12 @@ EXTERNAL_APPS = [
         "name": "YTMACE",
         "displayName": "YouTube Music (YTMACE)",
     },
+    {
+        "url": "https://raw.githubusercontent.com/faroukbmiled/RyukSign/main/app-repo.json",
+        "bundleIdentifier": "ryuk2.anoxclan.com",
+        "name": "RyukSign",
+        "displayName": "RyukSign",
+    },
 ]
 
 
