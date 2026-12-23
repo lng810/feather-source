@@ -534,6 +534,34 @@
         }
       ],
       "subtitle": "YTMACE 0.2.0 | YouTube Music 9.51.1 | YTMACE_0.2.0_YouTubeMusic_9.51.1\n\nWhat's new:\n\u2022 Built on YouTube Music 9.51\n\u2022 Experiments: turn YouTube Music's test features on or off, with search and topic filters (Settings \u203a Experiments)\n\u2022 Save Cover: hold the artwork in the player to save the album art to Photos (Player)\n\u2022 Low Contrast: softer text and icons in dark mode, in gray or a color you pick (Appearance)\n\u2022 iPhone Duo Layout: pages are no longer cut off by the clock column (Appearance)\n\u2022 iPhone Duo System Tab Bar: show the tabs in the side bar next to the clock (Appearance)\n\nFixed:\n\u2022 Mini player sitting a whole tab bar too high on some iPhones\n\u2022 + New button in Library hidden behind the mini player\n\u2022 Download button doing nothing on some accounts\n\u2022 Glass tab bar showing the wrong tab selected after quick drags\n\u2022 Renamed tabs showing up blank\n\nThe IPA is built on YouTube Music 9.51 and needs iOS 17 or newer."
+    },
+    {
+      "name": "RyukSign",
+      "bundleIdentifier": "ryuk2.anoxclan.com",
+      "developerName": "faroukbmiled",
+      "subtitle": "On-device iOS app signer and installer.",
+      "localizedDescription": "RyukSign is an on-device app signer and installer for iOS, derived from Feather (by claration). Sign and install apps with a .p12 / .mobileprovision pair, manage tweaks (.dylib/.deb/.framework/.bundle/.appex), transfer files over HTTP/WebDAV, and track app updates \u2014 entirely on-device.",
+      "iconURL": "https://raw.githubusercontent.com/faroukbmiled/RyukSign/refs/heads/main/repo-icon.png",
+      "tintColor": "C96FAD",
+      "category": "utilities",
+      "version": "4.4.0",
+      "versionDate": "2026-12-10T08:58:18Z",
+      "versionDescription": "See the GitHub release notes.",
+      "downloadURL": "https://github.com/faroukbmiled/RyukSign/releases/download/v4.4.0/RyukSign.ipa",
+      "size": 22580668,
+      "screenshotURLs": [],
+      "versions": [
+        {
+          "version": "4.4.0",
+          "date": "2026-12-10T08:58:18Z",
+          "size": 22580668,
+          "downloadURL": "https://github.com/faroukbmiled/RyukSign/releases/download/v4.4.0/RyukSign.ipa"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      }
     }
   ],
   "userInfo": {}
