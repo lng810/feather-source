@@ -426,7 +426,7 @@
           "minOSVersion": "13.0"
         }
       ],
-      "version": "2.1.3",
+      "version": "2.1.4",
       "versionDate": "2026-12-07",
       "versionDescription": "Features\n\n- Added subtitle Auto Sync in the player to automatically align subtitle timing with the video.\n- Added instant title suggestions and recent search history to Search.\n- Redesigned the Downloads page with updated filters, cards, progress controls, and Liquid Glass styling on supported systems.\n- Added a configurable Profile Lock timeout setting for master profiles.\n- Updated iOS add-on discovery to use the shared community add-on catalog.",
       "downloadURL": "https://dl.strem.io/apple/2.1.4b29/ios/stremio_iOS.ipa",
