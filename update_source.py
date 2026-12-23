@@ -73,6 +73,7 @@ async def main():
     state = load_json(STATE_FILE, {})
     source = load_json(OUT_JSON, {
         "name": "My InfiniTok Source",
+        "identifier": "com.lng810.feather-source",
         "subtitle": "Auto-updated for Feather",
         "description": "Automatically synced from Telegram.",
         "tintColor": "#FE2C55",
@@ -122,7 +123,7 @@ async def main():
             download_url = upload_release(tag, ipa_path)
 
             today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
-            apps_by_id[meta["bundleIdentifier"]] = {
+            app_entry = {
                 "name": target["name"],
                 "bundleIdentifier": meta["bundleIdentifier"],
                 "developerName": target["developer"],
@@ -131,10 +132,22 @@ async def main():
                 "versionDescription": f"Synced from Telegram ({found.file.name}).",
                 "downloadURL": download_url,
                 "localizedDescription": target["description"],
-                "iconURL": target["iconURL"],
                 "size": meta["size"],
                 "minOSVersion": meta["minOSVersion"],
+                "versions": [
+                    {
+                        "version": meta["version"],
+                        "date": today,
+                        "localizedDescription": f"Synced from Telegram ({found.file.name}).",
+                        "downloadURL": download_url,
+                        "size": meta["size"],
+                        "minOSVersion": meta["minOSVersion"],
+                    }
+                ],
             }
+            if target["iconURL"]:
+                app_entry["iconURL"] = target["iconURL"]
+            apps_by_id[meta["bundleIdentifier"]] = app_entry
 
             state[target["key"]] = found.id
             changed = True
