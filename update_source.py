@@ -11,6 +11,11 @@ from pathlib import Path
 from telethon import TelegramClient
 from telethon.sessions import StringSession
 
+try:
+    from FastTelethonhelper import fast_download
+except ImportError:
+    fast_download = None
+
 CHANNEL = os.environ.get("TG_CHANNEL", "compiledipas")
 REPO = os.environ["GITHUB_REPOSITORY"]
 OUT_JSON = Path("apps.json")
@@ -116,7 +121,18 @@ async def main():
                 if pct >= last_pct + 10 or pct == 100:
                     last_pct = pct
                     print(f"  {pct}% ({current // (1024*1024)}/{total // (1024*1024)} MB)", flush=True)
-            await client.download_media(found, file=ipa_path, progress_callback=progress)
+                return ""
+            if fast_download is not None:
+                print("  Using parallel downloader (FastTelethonhelper)...", flush=True)
+                downloaded = await fast_download(
+                    client=client,
+                    msg=found,
+                    download_folder="./",
+                    progress_bar_function=progress,
+                )
+                Path(downloaded).rename(ipa_path)
+            else:
+                await client.download_media(found, file=ipa_path, progress_callback=progress)
 
             meta = read_ipa_metadata(ipa_path)
             tag = f"{target['key']}-v{meta['version']}-{found.id}"
