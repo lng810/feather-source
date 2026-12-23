@@ -27,6 +27,7 @@ jobs:
           TG_API_ID: ${{ secrets.TG_API_ID }}
           TG_API_HASH: ${{ secrets.TG_API_HASH }}
           TG_SESSION: ${{ secrets.TG_SESSION }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
         run: python -u update_source.py
 
       - name: Commit updated apps.json
