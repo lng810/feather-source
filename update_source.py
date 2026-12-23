@@ -217,7 +217,7 @@ async def main():
 
     state = load_json(STATE_FILE, {})
     source = load_json(OUT_JSON, {
-        "name": "LNG810's source",
+        "name": "LNG810's Source",
         "identifier": "com.lng810.feather-source",
         "subtitle": "All-in-one auto-updated source",
         "description": "InfiniTok (Telegram) + Twitter (NeoFreeBird), Rocket for Instagram, EeveeSpotifyReincarnated, Stremio, YTKACE, and YTMACE.",
@@ -228,7 +228,7 @@ async def main():
     })
 
     # Update header metadata cleanly
-    source["name"] = "LNG810's source"
+    source["name"] = "LNG810's Source"
     source["identifier"] = "com.lng810.feather-source"
     source["subtitle"] = "All-in-one auto-updated source"
     source["description"] = "InfiniTok (Telegram) + Twitter (NeoFreeBird), Rocket for Instagram, EeveeSpotifyReincarnated, Stremio, YTKACE, and YTMACE."
