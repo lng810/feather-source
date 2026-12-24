@@ -496,14 +496,14 @@
       "bundleIdentifier": "com.google.ios.youtubemusic",
       "developerName": "itzzace0",
       "version": "9.51.1",
-      "versionDate": "2026-12-19T23:25:03Z",
+      "versionDate": "2026-12-23T21:47:40Z",
       "versionDescription": "9.51.1",
-      "downloadURL": "https://github.com/mrdrvt99/ytmace/releases/download/v0.2.0/YTMACE_0.2.0_YouTubeMusic_9.51.1.ipa",
-      "localizedDescription": "YTMACE 0.2.0 | YouTube Music 9.51.1 | YTMACE_0.2.0_YouTubeMusic_9.51.1\n\nWhat's new:\n\u2022 Built on YouTube Music 9.51\n\u2022 Experiments: turn YouTube Music's test features on or off, with search and topic filters (Settings \u203a Experiments)\n\u2022 Save Cover: hold the artwork in the player to save the album art to Photos (Player)\n\u2022 Low Contrast: softer text and icons in dark mode, in gray or a color you pick (Appearance)\n\u2022 iPhone Duo Layout: pages are no longer cut off by the clock column (Appearance)\n\u2022 iPhone Duo System Tab Bar: show the tabs in the side bar next to the clock (Appearance)\n\nFixed:\n\u2022 Mini player sitting a whole tab bar too high on some iPhones\n\u2022 + New button in Library hidden behind the mini player\n\u2022 Download button doing nothing on some accounts\n\u2022 Glass tab bar showing the wrong tab selected after quick drags\n\u2022 Renamed tabs showing up blank\n\nThe IPA is built on YouTube Music 9.51 and needs iOS 17 or newer.",
+      "downloadURL": "https://github.com/mrdrvt99/ytmace/releases/download/v0.2.1/YTMACE_0.2.1_YouTubeMusic_9.51.1.ipa",
+      "localizedDescription": "YTMACE 0.2.1 | YouTube Music 9.51.1 | YTMACE_0.2.1_YouTubeMusic_9.51.1\n\nWhat's new:\r\n\u2022 iOS 15 and 16 support: the tweak now works on YouTube Music 8.21.3 (the last version for iOS 15) and 9.39.2 (the last for iOS 16)\r\n\u2022 iOS 16 IPA built on YouTube Music 9.39.2\r\n\u2022 Translate Lyrics: the Translate button in Lyrics works without Premium, with romanization for Korean, Japanese and other scripts (Player)\r\n\r\nFixed:\r\n\u2022 Tapping the lock screen player or Dynamic Island not opening the app when sideloaded\r\n\u2022 Now Playing showing in the Dynamic Island while the app is open with Background Play on\r\n\u2022 Speed button always showing 1x\r\n\u2022 Mini player sitting too high on some layouts\r\n\r\nTwo IPAs are published. Use the 9.51.1 one unless you're on iOS 16. On iOS 15, use the tweak package with YouTube Music 8.21.3.",
       "iconURL": "https://raw.githubusercontent.com/mrdrvt99/Altstore-Repository/main/assets/YTMusic.png",
       "tintColor": "FF0000",
       "isLanZouCloud": 0,
-      "size": 106334662,
+      "size": 106362885,
       "type": 1,
       "appPermissions": {
         "entitlements": [
@@ -527,13 +527,13 @@
       "versions": [
         {
           "version": "9.51.1",
-          "date": "2026-12-19T23:25:03Z",
+          "date": "2026-12-23T21:47:40Z",
           "localizedDescription": "9.51.1",
-          "downloadURL": "https://github.com/mrdrvt99/ytmace/releases/download/v0.2.0/YTMACE_0.2.0_YouTubeMusic_9.51.1.ipa",
-          "size": 106334662
+          "downloadURL": "https://github.com/mrdrvt99/ytmace/releases/download/v0.2.1/YTMACE_0.2.1_YouTubeMusic_9.51.1.ipa",
+          "size": 106362885
         }
       ],
-      "subtitle": "YTMACE 0.2.0 | YouTube Music 9.51.1 | YTMACE_0.2.0_YouTubeMusic_9.51.1\n\nWhat's new:\n\u2022 Built on YouTube Music 9.51\n\u2022 Experiments: turn YouTube Music's test features on or off, with search and topic filters (Settings \u203a Experiments)\n\u2022 Save Cover: hold the artwork in the player to save the album art to Photos (Player)\n\u2022 Low Contrast: softer text and icons in dark mode, in gray or a color you pick (Appearance)\n\u2022 iPhone Duo Layout: pages are no longer cut off by the clock column (Appearance)\n\u2022 iPhone Duo System Tab Bar: show the tabs in the side bar next to the clock (Appearance)\n\nFixed:\n\u2022 Mini player sitting a whole tab bar too high on some iPhones\n\u2022 + New button in Library hidden behind the mini player\n\u2022 Download button doing nothing on some accounts\n\u2022 Glass tab bar showing the wrong tab selected after quick drags\n\u2022 Renamed tabs showing up blank\n\nThe IPA is built on YouTube Music 9.51 and needs iOS 17 or newer."
+      "subtitle": "YTMACE 0.2.1 | YouTube Music 9.51.1 | YTMACE_0.2.1_YouTubeMusic_9.51.1\n\nWhat's new:\r\n\u2022 iOS 15 and 16 support: the tweak now works on YouTube Music 8.21.3 (the last version for iOS 15) and 9.39.2 (the last for iOS 16)\r\n\u2022 iOS 16 IPA built on YouTube Music 9.39.2\r\n\u2022 Translate Lyrics: the Translate button in Lyrics works without Premium, with romanization for Korean, Japanese and other scripts (Player)\r\n\r\nFixed:\r\n\u2022 Tapping the lock screen player or Dynamic Island not opening the app when sideloaded\r\n\u2022 Now Playing showing in the Dynamic Island while the app is open with Background Play on\r\n\u2022 Speed button always showing 1x\r\n\u2022 Mini player sitting too high on some layouts\r\n\r\nTwo IPAs are published. Use the 9.51.1 one unless you're on iOS 16. On iOS 15, use the tweak package with YouTube Music 8.21.3."
     },
     {
       "name": "RyukSign",
