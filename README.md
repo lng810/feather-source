@@ -22,7 +22,6 @@ https://raw.githubusercontent.com/lng810/feather-source/refs/heads/main/apps.jso
 | **YouTube (YTKACE)** | [mrdrvt99/Altstore-Repository](https://github.com/mrdrvt99/Altstore-Repository) |
 | **YouTube Music (YTMACE)** | [mrdrvt99/Altstore-Repository](https://github.com/mrdrvt99/Altstore-Repository) |
 | **RyukSign** | [faroukbmiled/RyukSign](https://github.com/faroukbmiled/RyukSign) |
-| **Stardive** | [DanielOu1208/stardive](https://github.com/DanielOu1208/stardive) (GitHub Releases) |
-| **iCTRL Runner (Stardive)** | [DanielOu1208/stardive](https://github.com/DanielOu1208/stardive) (GitHub Releases) |
+| **Stardive** | [lng810/stardive](https://github.com/lng810/stardive) (GitHub Releases) |
 
 Only **TikTok (InfiniTok)** is mirrored in this repo's Releases; every other app links directly to its official download URL.
