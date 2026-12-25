@@ -579,23 +579,23 @@
       "name": "Stardive",
       "bundleIdentifier": "io.github.danielou1208.stardive",
       "developerName": "lng810",
-      "downloadURL": "https://github.com/lng810/stardive/releases/download/v0.1.0-build.11/Stardive.ipa",
+      "downloadURL": "https://github.com/lng810/stardive/releases/download/v0.1.0-build.17/Stardive.ipa",
       "iconURL": "https://github.com/lng810.png",
       "localizedDescription": "Custom Stardive fork with direct Google AI Studio Gemini API key support (no OpenRouter fee), low-latency thinking, and wait-until-finished speech.",
       "minOSVersion": "26.2",
-      "size": 877388,
+      "size": 885659,
       "subtitle": "Voice-driven iPhone agent (Direct Gemini fork).",
       "tintColor": "5856D6",
-      "version": "0.1.0-build.11",
+      "version": "0.1.0-build.17",
       "versionDate": "2026-12-25",
-      "versionDescription": "From lng810/stardive release v0.1.0-build.11.",
+      "versionDescription": "From lng810/stardive release v0.1.0-build.17.",
       "versions": [
         {
-          "version": "0.1.0-build.11",
+          "version": "0.1.0-build.17",
           "date": "2026-12-25",
-          "localizedDescription": "From lng810/stardive release v0.1.0-build.11.",
-          "downloadURL": "https://github.com/lng810/stardive/releases/download/v0.1.0-build.11/Stardive.ipa",
-          "size": 877388
+          "localizedDescription": "From lng810/stardive release v0.1.0-build.17.",
+          "downloadURL": "https://github.com/lng810/stardive/releases/download/v0.1.0-build.17/Stardive.ipa",
+          "size": 885659
         }
       ]
     }
