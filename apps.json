@@ -568,6 +568,54 @@
         "entitlements": [],
         "privacy": {}
       }
+    },
+    {
+      "name": "Stardive",
+      "bundleIdentifier": "io.github.danielou1208.stardive",
+      "developerName": "DanielOu1208",
+      "downloadURL": "https://github.com/DanielOu1208/stardive/releases/download/v0.1.0-beta.2/Stardive.ipa",
+      "iconURL": "https://github.com/DanielOu1208.png",
+      "localizedDescription": "Experimental voice-driven iPhone agent. Also install iCTRL Runner from the same release and enable Developer Mode.",
+      "minOSVersion": "27.0",
+      "size": 582888,
+      "subtitle": "Voice-driven iPhone agent (requires iOS 27+ & iCTRL Runner).",
+      "tintColor": "5856D6",
+      "version": "0.1.0-beta.2",
+      "versionDate": "2026-12-18",
+      "versionDescription": "From DanielOu1208/stardive release v0.1.0-beta.2.",
+      "versions": [
+        {
+          "version": "0.1.0-beta.2",
+          "date": "2026-12-18",
+          "localizedDescription": "From DanielOu1208/stardive release v0.1.0-beta.2.",
+          "downloadURL": "https://github.com/DanielOu1208/stardive/releases/download/v0.1.0-beta.2/Stardive.ipa",
+          "size": 582888
+        }
+      ]
+    },
+    {
+      "name": "iCTRL Runner (Stardive)",
+      "bundleIdentifier": "com.openminis.ictrl.uitests.xctrunner",
+      "developerName": "DanielOu1208",
+      "downloadURL": "https://github.com/DanielOu1208/stardive/releases/download/v0.1.0-beta.2/iCTRLUITests-Runner.ipa",
+      "iconURL": "https://github.com/DanielOu1208.png",
+      "localizedDescription": "Screen-reading and touch-automation runner required by Stardive. Keep the nested .xctest signed.",
+      "minOSVersion": "17.0",
+      "size": 1592241,
+      "subtitle": "Required companion runner for Stardive.",
+      "tintColor": "5856D6",
+      "version": "0.1.0-beta.2",
+      "versionDate": "2026-12-18",
+      "versionDescription": "From DanielOu1208/stardive release v0.1.0-beta.2.",
+      "versions": [
+        {
+          "version": "0.1.0-beta.2",
+          "date": "2026-12-18",
+          "localizedDescription": "From DanielOu1208/stardive release v0.1.0-beta.2.",
+          "downloadURL": "https://github.com/DanielOu1208/stardive/releases/download/v0.1.0-beta.2/iCTRLUITests-Runner.ipa",
+          "size": 1592241
+        }
+      ]
     }
   ],
   "userInfo": {}
