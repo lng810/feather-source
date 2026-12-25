@@ -89,28 +89,16 @@ EXTERNAL_APPS = [
 # GitHub Release-tracked apps (no AltSource JSON; pulls latest release incl. prereleases)
 GITHUB_RELEASE_APPS = [
     {
-        "repo": "DanielOu1208/stardive",
+        "repo": "lng810/stardive",
         "asset": "Stardive.ipa",
         "name": "Stardive",
         "bundleIdentifier": "io.github.danielou1208.stardive",
-        "developerName": "DanielOu1208",
-        "iconURL": "https://github.com/DanielOu1208.png",
+        "developerName": "lng810",
+        "iconURL": "https://github.com/lng810.png",
         "tintColor": "5856D6",
-        "subtitle": "Voice-driven iPhone agent (requires iOS 27+ & iCTRL Runner).",
-        "description": "Experimental voice-driven iPhone agent. Also install iCTRL Runner from the same release and enable Developer Mode.",
-        "minOSVersion": "27.0",
-    },
-    {
-        "repo": "DanielOu1208/stardive",
-        "asset": "iCTRLUITests-Runner.ipa",
-        "name": "iCTRL Runner (Stardive)",
-        "bundleIdentifier": "com.openminis.ictrl.uitests.xctrunner",
-        "developerName": "DanielOu1208",
-        "iconURL": "https://github.com/DanielOu1208.png",
-        "tintColor": "5856D6",
-        "subtitle": "Required companion runner for Stardive.",
-        "description": "Screen-reading and touch-automation runner required by Stardive. Keep the nested .xctest signed.",
-        "minOSVersion": "17.0",
+        "subtitle": "Voice-driven iPhone agent (Direct Gemini fork).",
+        "description": "Custom Stardive fork with direct Google AI Studio Gemini API key support (no OpenRouter fee), low-latency thinking, and wait-until-finished speech.",
+        "minOSVersion": "26.2",
     },
 ]
 
