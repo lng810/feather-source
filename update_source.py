@@ -86,6 +86,34 @@ EXTERNAL_APPS = [
     },
 ]
 
+# GitHub Release-tracked apps (no AltSource JSON; pulls latest release incl. prereleases)
+GITHUB_RELEASE_APPS = [
+    {
+        "repo": "DanielOu1208/stardive",
+        "asset": "Stardive.ipa",
+        "name": "Stardive",
+        "bundleIdentifier": "io.github.danielou1208.stardive",
+        "developerName": "DanielOu1208",
+        "iconURL": "https://github.com/DanielOu1208.png",
+        "tintColor": "5856D6",
+        "subtitle": "Voice-driven iPhone agent (requires iOS 27+ & iCTRL Runner).",
+        "description": "Experimental voice-driven iPhone agent. Also install iCTRL Runner from the same release and enable Developer Mode.",
+        "minOSVersion": "27.0",
+    },
+    {
+        "repo": "DanielOu1208/stardive",
+        "asset": "iCTRLUITests-Runner.ipa",
+        "name": "iCTRL Runner (Stardive)",
+        "bundleIdentifier": "com.openminis.ictrl.uitests.xctrunner",
+        "developerName": "DanielOu1208",
+        "iconURL": "https://github.com/DanielOu1208.png",
+        "tintColor": "5856D6",
+        "subtitle": "Required companion runner for Stardive.",
+        "description": "Screen-reading and touch-automation runner required by Stardive. Keep the nested .xctest signed.",
+        "minOSVersion": "17.0",
+    },
+]
+
 
 def read_ipa_metadata(ipa_path: Path) -> dict:
     with zipfile.ZipFile(ipa_path, "r") as zf:
@@ -236,6 +264,75 @@ def merge_external_apps(existing_apps: list[dict]) -> tuple[list[dict], bool]:
     return merged, changed
 
 
+def merge_github_release_apps(existing_apps: list[dict]) -> tuple[list[dict], bool]:
+    existing_by_key = {
+        (a.get("bundleIdentifier"), a.get("name")): a for a in existing_apps
+    }
+    cache = {}
+    merged = []
+    changed = False
+
+    for spec in GITHUB_RELEASE_APPS:
+        repo = spec["repo"]
+        asset_name = spec["asset"]
+        name = spec["name"]
+        bid = spec["bundleIdentifier"]
+        try:
+            if repo not in cache:
+                url = f"https://api.github.com/repos/{repo}/releases?per_page=5"
+                print(f"Fetching GitHub releases for {repo} ...", flush=True)
+                cache[repo] = fetch_json(url)
+            releases = cache[repo]
+            if not releases:
+                raise RuntimeError(f"No releases found for {repo}")
+            latest = releases[0]
+            asset = next((a for a in latest.get("assets", []) if a.get("name") == asset_name), None)
+            if not asset:
+                raise RuntimeError(f"Asset '{asset_name}' not found in {latest.get('tag_name')}")
+            version = str(latest.get("tag_name", "0.0.0")).lstrip("v")
+            date = str(latest.get("published_at", datetime.now(timezone.utc).isoformat()))[:10]
+            download_url = asset["browser_download_url"]
+            size = int(asset.get("size", 0))
+            notes = f"From {repo} release {latest.get('tag_name')}."
+
+            entry = {
+                "name": name,
+                "bundleIdentifier": bid,
+                "developerName": spec["developerName"],
+                "downloadURL": download_url,
+                "iconURL": spec["iconURL"],
+                "localizedDescription": spec["description"],
+                "minOSVersion": spec["minOSVersion"],
+                "size": size,
+                "subtitle": spec["subtitle"],
+                "tintColor": spec["tintColor"],
+                "version": version,
+                "versionDate": date,
+                "versionDescription": notes,
+                "versions": [
+                    {
+                        "version": version,
+                        "date": date,
+                        "localizedDescription": notes,
+                        "downloadURL": download_url,
+                        "size": size,
+                    }
+                ],
+            }
+            merged.append(entry)
+            if existing_by_key.get((bid, name)) != entry:
+                changed = True
+            print(f"  + {name} v{version}", flush=True)
+        except Exception as exc:
+            print(f"  ! Failed to sync {name} from {repo}: {exc}", flush=True)
+            prev = existing_by_key.get((bid, name))
+            if prev:
+                merged.append(prev)
+                print(f"    (kept previous cached entry for {name})", flush=True)
+
+    return merged, changed
+
+
 async def main():
     api_id = int(os.environ["TG_API_ID"])
     api_hash = os.environ["TG_API_HASH"]
@@ -356,7 +453,8 @@ async def main():
 
     # 2. Merge external AltSource apps
     external_merged, ext_changed = merge_external_apps(existing_apps)
-    new_apps = [tg_apps_by_name[t["name"]] for t in TARGETS if t["name"] in tg_apps_by_name] + external_merged
+    gh_merged, gh_changed = merge_github_release_apps(existing_apps)
+    new_apps = [tg_apps_by_name[t["name"]] for t in TARGETS if t["name"] in tg_apps_by_name] + external_merged + gh_merged
 
     old_versions = {a.get("name"): a.get("version") for a in existing_apps}
     updates = []
@@ -371,7 +469,7 @@ async def main():
             else:
                 updates.append(f"{short_name}: {new_ver} (added)")
 
-    if changed or ext_changed or new_apps != existing_apps:
+    if changed or ext_changed or gh_changed or new_apps != existing_apps:
         source["apps"] = new_apps
         OUT_JSON.write_text(json.dumps(source, indent=2), encoding="utf-8")
         STATE_FILE.write_text(json.dumps(state, indent=2), encoding="utf-8")
