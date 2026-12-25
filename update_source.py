@@ -46,10 +46,10 @@ EXTERNAL_APPS = [
         "displayName": "Twitter",
     },
     {
-        "url": "https://altstore.getrocketapp.io",
+        "url": "https://source.ryuksign.com",
         "bundleIdentifier": "com.burbn.instagram",
-        "name": "Rocket for Instagram",
-        "displayName": "Instagram (Rocket)",
+        "name": "RyukGram",
+        "displayName": "Instagram (RyukGram)",
         "iconURL": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/5d/98/51/5d98512a-c223-3a97-feee-5a77f92cf44a/Prod-0-0-1x_U007epad-0-0-0-1-0-0-sRGB-85-220.png/512x512bb.jpg",
     },
     {
