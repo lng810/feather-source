@@ -40,13 +40,6 @@ TARGETS = [
 # External AltSource apps to merge into apps.json (NOT re-hosted; keeps official downloadURLs)
 EXTERNAL_APPS = [
     {
-        "url": "https://raw.githubusercontent.com/NeoFreeBird/app/refs/heads/v7/resources/AltSource.json",
-        "bundleIdentifier": "com.atebits.Tweetie2",
-        "name": "Twitter",
-        "displayName": "X (NeoFreeBird)",
-        "iconURL": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/d3/48/49/d3484936-afa9-2221-710e-468a8ce83cc0/ProductionAppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/512x512bb.jpg",
-    },
-    {
         "url": "https://source.ryuksign.com",
         "bundleIdentifier": "com.burbn.instagram",
         "name": "RyukGram",
@@ -89,6 +82,18 @@ EXTERNAL_APPS = [
 
 # GitHub Release-tracked apps (no AltSource JSON; pulls latest release incl. prereleases)
 GITHUB_RELEASE_APPS = [
+    {
+        "repo": "NeoFreeBird/app",
+        "asset_regex": r"^NeoFreeBird-sideloaded-X_.*_([0-9]+(?:\.[0-9]+)*)\.ipa$",
+        "name": "X (NeoFreeBird)",
+        "bundleIdentifier": "com.atebits.Tweetie2",
+        "developerName": "NeoFreeBird",
+        "iconURL": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/d3/48/49/d3484936-afa9-2221-710e-468a8ce83cc0/ProductionAppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/512x512bb.jpg",
+        "tintColor": "000000",
+        "subtitle": "NeoFreeBird X build (keeps X icon & name).",
+        "description": "NeoFreeBird tweak keeping the official X branding, icon, and name.",
+        "minOSVersion": "15.4",
+    },
     {
         "repo": "lng810/stardive",
         "asset": "Stardive.ipa",
@@ -263,7 +268,8 @@ def merge_github_release_apps(existing_apps: list[dict]) -> tuple[list[dict], bo
 
     for spec in GITHUB_RELEASE_APPS:
         repo = spec["repo"]
-        asset_name = spec["asset"]
+        asset_name = spec.get("asset")
+        asset_regex = spec.get("asset_regex")
         name = spec["name"]
         bid = spec["bundleIdentifier"]
         try:
@@ -275,10 +281,24 @@ def merge_github_release_apps(existing_apps: list[dict]) -> tuple[list[dict], bo
             if not releases:
                 raise RuntimeError(f"No releases found for {repo}")
             latest = releases[0]
-            asset = next((a for a in latest.get("assets", []) if a.get("name") == asset_name), None)
-            if not asset:
-                raise RuntimeError(f"Asset '{asset_name}' not found in {latest.get('tag_name')}")
-            version = str(latest.get("tag_name", "0.0.0")).lstrip("v")
+            if asset_regex:
+                pat = re.compile(asset_regex)
+                asset = None
+                ver_match = None
+                for a in latest.get("assets", []):
+                    m = pat.match(a.get("name", ""))
+                    if m:
+                        asset = a
+                        ver_match = m
+                        break
+                if not asset:
+                    raise RuntimeError(f"No asset matched '{asset_regex}' in {latest.get('tag_name')}")
+                version = ver_match.group(1) if ver_match.lastindex else str(latest.get("tag_name", "0.0.0")).lstrip("v")
+            else:
+                asset = next((a for a in latest.get("assets", []) if a.get("name") == asset_name), None)
+                if not asset:
+                    raise RuntimeError(f"Asset '{asset_name}' not found in {latest.get('tag_name')}")
+                version = str(latest.get("tag_name", "0.0.0")).lstrip("v")
             date = str(latest.get("published_at", datetime.now(timezone.utc).isoformat()))[:10]
             download_url = asset["browser_download_url"]
             size = int(asset.get("size", 0))
