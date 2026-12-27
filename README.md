@@ -15,7 +15,7 @@ https://raw.githubusercontent.com/lng810/feather-source/refs/heads/main/apps.jso
 | App | Source |
 |---|---|
 | **TikTok (InfiniTok)** | Synced from `t.me/compiledipas` (hosted in GitHub Releases) |
-| **Twitter** | [NeoFreeBird](https://github.com/NeoFreeBird/app) |
+| **X (NeoFreeBird)** | [NeoFreeBird](https://github.com/NeoFreeBird/app) |
 | **Instagram (RyukGram)** | [faroukbmiled/RyukGram](https://github.com/faroukbmiled/RyukGram) (`source.ryuksign.com`) |
 | **Spotify (EeveeReincarnated)** | [SideloadLabs](https://github.com/SideloadLabs/SideloasLabs-AltSource) (unpatched) |
 | **Stremio** | [gorlev/stremio-altstore](https://github.com/gorlev/stremio-altstore) |
