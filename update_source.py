@@ -43,7 +43,8 @@ EXTERNAL_APPS = [
         "url": "https://raw.githubusercontent.com/NeoFreeBird/app/refs/heads/v7/resources/AltSource.json",
         "bundleIdentifier": "com.atebits.Tweetie2",
         "name": "Twitter",
-        "displayName": "Twitter",
+        "displayName": "X (NeoFreeBird)",
+        "iconURL": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/d3/48/49/d3484936-afa9-2221-710e-468a8ce83cc0/ProductionAppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/512x512bb.jpg",
     },
     {
         "url": "https://source.ryuksign.com",
