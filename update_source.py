@@ -106,6 +106,18 @@ GITHUB_RELEASE_APPS = [
         "description": "Custom Stardive fork with direct Google AI Studio Gemini API key support (no OpenRouter fee), low-latency thinking, and wait-until-finished speech.",
         "minOSVersion": "26.2",
     },
+    {
+        "repo": "lng810/verbatim-ios",
+        "asset": "Verbatim.ipa",
+        "name": "Verbatim",
+        "bundleIdentifier": "app.tryverbatim.mobile",
+        "developerName": "Verbatim",
+        "iconURL": "https://raw.githubusercontent.com/lng810/verbatim-ios/main/src-tauri/icons/128x128@2x.png",
+        "tintColor": "18181B",
+        "subtitle": "Voice dictation with web-verified spellings.",
+        "description": "Verbatim iOS test build (unsigned IPA) built automatically via GitHub Actions.",
+        "minOSVersion": "15.0",
+    },
 ]
 
 
