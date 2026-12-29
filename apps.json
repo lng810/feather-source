@@ -539,23 +539,23 @@
       "name": "Verbatim",
       "bundleIdentifier": "app.tryverbatim.mobile",
       "developerName": "Verbatim",
-      "downloadURL": "https://github.com/lng810/verbatim-ios/releases/download/v0.1.15-build.7/Verbatim.ipa",
+      "downloadURL": "https://github.com/lng810/verbatim-ios/releases/download/v0.1.15-build.8/Verbatim.ipa",
       "iconURL": "https://raw.githubusercontent.com/lng810/verbatim-ios/main/src-tauri/icons/128x128@2x.png",
       "localizedDescription": "Verbatim iOS test build (unsigned IPA) built automatically via GitHub Actions.",
       "minOSVersion": "15.0",
-      "size": 1915390,
+      "size": 2098691,
       "subtitle": "Voice dictation with web-verified spellings.",
       "tintColor": "18181B",
-      "version": "0.1.15-build.7",
+      "version": "0.1.15-build.8",
       "versionDate": "2026-12-29",
-      "versionDescription": "From lng810/verbatim-ios release v0.1.15-build.7.",
+      "versionDescription": "From lng810/verbatim-ios release v0.1.15-build.8.",
       "versions": [
         {
-          "version": "0.1.15-build.7",
+          "version": "0.1.15-build.8",
           "date": "2026-12-29",
-          "localizedDescription": "From lng810/verbatim-ios release v0.1.15-build.7.",
-          "downloadURL": "https://github.com/lng810/verbatim-ios/releases/download/v0.1.15-build.7/Verbatim.ipa",
-          "size": 1915390
+          "localizedDescription": "From lng810/verbatim-ios release v0.1.15-build.8.",
+          "downloadURL": "https://github.com/lng810/verbatim-ios/releases/download/v0.1.15-build.8/Verbatim.ipa",
+          "size": 2098691
         }
       ]
     }
