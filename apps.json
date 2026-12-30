@@ -154,21 +154,21 @@
       "name": "Spotify (EeveeReincarnated)",
       "bundleIdentifier": "com.spotify.client",
       "developerName": "SideloadLabs",
-      "downloadURL": "https://files.catbox.moe/spu47h.ipa",
+      "downloadURL": "https://files.catbox.moe/prunov.ipa",
       "iconURL": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/b6/7e/e9/b67ee97c-2d08-5e8d-b010-730e05436421/AppIcon-0-0-1x_U007epad-0-1-0-0-85-220.png/512x512bb.jpg",
-      "localizedDescription": "Spotify Version: v9.2.2, EeveeSpotify Version: 7.5.1 Unpatched Version, pls use this if on Altstore/Sidestore, free cert",
+      "localizedDescription": "Spotify Version: v9.2.10, EeveeSpotify Version: 7.6.0 Unpatched Version, pls use this if on Altstore/Sidestore, free cert",
       "size": 160000000,
       "subtitle": "This tweak makes Spotify think you have a Premium subscription, granting free listening, just like Spotilife, and provides some additional features like custom lyrics.",
       "tintColor": "1DB954",
-      "version": "9.2.2",
-      "versionDate": "2026-11-15",
-      "versionDescription": "Updated to Spotify v9.2.2, Full release notes on github",
+      "version": "9.2.10",
+      "versionDate": "2026-12-30",
+      "versionDescription": "Updated to Spotify v9.2.10, Full release notes on github",
       "versions": [
         {
-          "version": "9.2.2",
-          "date": "2026-12-1",
-          "localizedDescription": "Updated to Spotify v9.2.2, Full release notes on github",
-          "downloadURL": "https://files.catbox.moe/spu47h.ipa",
+          "version": "9.2.10",
+          "date": "2026-12-30",
+          "localizedDescription": "Updated to Spotify v9.2.10, Full release notes on github",
+          "downloadURL": "https://files.catbox.moe/prunov.ipa",
           "size": 160000000
         }
       ]
